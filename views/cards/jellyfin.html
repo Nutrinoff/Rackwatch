@@ -6,8 +6,8 @@
                 <i data-lucide="play-square" class="w-3.5 h-3.5"></i>
             </div>
             <div class="min-w-0">
-                <div class="font-600 text-bright text-xs truncate">Jellyfin Media</div>
-                <div id="jellyfin-meta" class="font-mono text-[10px] text-soft truncate mt-0.5">Media Server · Awaiting telemetry</div>
+                <div class="font-semibold text-bright text-xs truncate">Jellyfin Media</div>
+                <div id="jellyfin-meta" class="font-mono text-[11px] text-soft truncate mt-0.5">Media Server · Awaiting telemetry</div>
             </div>
         </div>
         <span id="jellyfin-status-badge" class="status-badge">
@@ -29,13 +29,13 @@
     </div>
 
     <!-- Version + Restart -->
-    <div class="flex items-center justify-between pt-1 border-t border-line">
-        <div class="font-mono text-[10px] text-dim">
-            Version: <span id="jellyfin-version" class="text-soft">—</span>
+    <div class="flex items-center justify-between pt-2 border-t border-line">
+        <div class="font-mono text-[11px] text-soft">
+            Version: <span id="jellyfin-version" class="text-body">—</span>
         </div>
         <button type="button" id="jellyfin-restart-btn" data-container="Jellyfin"
-            class="inline-flex items-center gap-1.5 px-2 py-1 font-mono text-[10px] border border-line bg-raised text-soft hover:text-bright hover:border-muted transition">
-            <i data-lucide="rotate-cw" class="w-3 h-3"></i>
+            class="inline-flex items-center gap-1.5 px-2 py-1 rounded-[3px] font-mono text-[11px] border border-line bg-raised text-body hover:text-bright hover:border-muted transition">
+            <i data-lucide="rotate-cw" class="w-3 h-3 text-soft"></i>
             <span>Restart</span>
         </button>
     </div>

@@ -28,5 +28,7 @@ export function drawSparkline(rxHistory, txHistory) {
   rxArea.setAttribute('d', `M 0,${height} L ${rxPts.join(' L ')} L ${width},${height} Z`);
   if (txPts.length >= 2) {
     txLine.setAttribute('d', `M ${txPts.join(' L ')}`);
+  } else {
+    txLine.setAttribute('d', '');
   }
 }

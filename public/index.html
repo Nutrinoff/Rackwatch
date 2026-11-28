@@ -20,19 +20,19 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['IBM Plex Sans', 'sans-serif'],
-                        mono: ['IBM Plex Mono', 'monospace'],
+                        sans: ['IBM Plex Sans', 'system-ui', 'sans-serif'],
+                        mono: ['IBM Plex Mono', 'ui-monospace', 'monospace'],
                     },
                     colors: {
-                        base:    '#0a0c10',
-                        surface: '#0f1217',
-                        raised:  '#141820',
-                        line:    '#1e2531',
-                        muted:   '#2d3748',
-                        dim:     '#4a5568',
-                        soft:    '#718096',
-                        body:    '#a0aec0',
-                        bright:  '#e2e8f0',
+                        base:    '#11151d',
+                        surface: '#161b26',
+                        raised:  '#1d2433',
+                        line:    '#283246',
+                        muted:   '#364259',
+                        dim:     '#64748b',
+                        soft:    '#94a3b8',
+                        body:    '#cbd5e1',
+                        bright:  '#f1f5f9',
                         accent:  '#38bdf8',
                     }
                 }
@@ -42,57 +42,57 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 
-<body class="min-h-screen flex flex-col bg-base text-body antialiased selection:bg-accent/20 selection:text-accent">
+<body class="min-h-screen flex flex-col bg-base text-body antialiased selection:bg-accent/20 selection:text-bright">
 
     <!-- Toast Notification Container -->
     <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
     <!-- Header -->
-    <header class="sticky top-0 z-30 bg-base border-b border-line px-4 sm:px-6 py-0 h-11 flex items-center">
+    <header class="sticky top-0 z-30 bg-surface/95 backdrop-blur-sm border-b border-line px-4 sm:px-6 min-h-12 py-1.5 flex items-center">
         <div class="w-full max-w-[1920px] mx-auto flex items-center justify-between gap-4">
 
             <!-- Brand -->
             <div class="flex items-center gap-3 shrink-0">
-                <img src="/assets/rackwatch-icon.png" alt="Rackwatch" class="w-5 h-5">
-                <div class="flex items-center gap-2">
-                    <span class="font-mono font-600 text-sm tracking-widest text-bright uppercase">Rackwatch</span>
-                    <span class="font-mono text-xs text-dim">A-DB-01</span>
-                    <span id="app-version-badge" class="font-mono text-xs text-accent/70">—</span>
+                <img src="/assets/rackwatch-icon.png" alt="Rackwatch" class="w-10 h-10 object-contain shrink-0">
+                <div class="flex items-baseline gap-2">
+                    <span class="font-mono font-semibold text-sm tracking-widest text-bright uppercase">Rackwatch</span>
+                    <span class="font-mono text-xs text-soft">A-DB-01</span>
+                    <span id="app-version-badge" class="font-mono text-xs text-accent">—</span>
                 </div>
 
                 <!-- Mobile refresh -->
                 <button type="button" data-action="refresh" aria-label="Refresh telemetry"
-                    class="lg:hidden p-1 text-soft hover:text-bright transition">
+                    class="lg:hidden p-1.5 text-soft hover:text-bright transition">
                     <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
                 </button>
             </div>
 
             <!-- Status Dots Strip -->
-            <div class="hidden lg:flex items-center gap-5 font-mono text-xs">
-                <span id="pill-edgerouter" data-target="edgerouter" class="inline-flex items-center gap-1.5 text-soft cursor-default" title="EdgeRouter X (N-GW-01)">
-                    <span data-dot class="status-dot bg-dim"></span>EdgeOS
+            <div class="hidden lg:flex items-center gap-4 font-mono text-xs">
+                <span id="pill-edgerouter" data-target="edgerouter" class="inline-flex items-center gap-1.5 text-body cursor-default" title="EdgeRouter X (N-GW-01)">
+                    <span data-dot class="status-dot bg-soft"></span>EdgeOS
                 </span>
-                <span id="pill-procurve" data-target="procurve" class="inline-flex items-center gap-1.5 text-soft cursor-default" title="HP ProCurve 1810G-24 (N-SW-01)">
-                    <span data-dot class="status-dot bg-dim"></span>ProCurve
+                <span id="pill-procurve" data-target="procurve" class="inline-flex items-center gap-1.5 text-body cursor-default" title="HP ProCurve 1810G-24 (N-SW-01)">
+                    <span data-dot class="status-dot bg-soft"></span>ProCurve
                 </span>
-                <span id="pill-unifi" data-target="unifi" class="inline-flex items-center gap-1.5 text-soft cursor-default" title="UniFi Controller (N-WLC-01)">
-                    <span data-dot class="status-dot bg-dim"></span>UniFi
+                <span id="pill-unifi" data-target="unifi" class="inline-flex items-center gap-1.5 text-body cursor-default" title="UniFi Controller (N-WLC-01)">
+                    <span data-dot class="status-dot bg-soft"></span>UniFi
                 </span>
-                <span id="pill-unraid" data-target="unraid" class="inline-flex items-center gap-1.5 text-soft cursor-default" title="Unraid Server (S-ST-01)">
-                    <span data-dot class="status-dot bg-dim"></span>Unraid
+                <span id="pill-unraid" data-target="unraid" class="inline-flex items-center gap-1.5 text-body cursor-default" title="Unraid Server (S-ST-01)">
+                    <span data-dot class="status-dot bg-soft"></span>Unraid
                 </span>
-                <span id="pill-pihole" data-target="pihole" class="inline-flex items-center gap-1.5 text-soft cursor-default" title="Pi-hole (N-DNS-01)">
-                    <span data-dot class="status-dot bg-dim"></span>Pi-hole
+                <span id="pill-pihole" data-target="pihole" class="inline-flex items-center gap-1.5 text-body cursor-default" title="Pi-hole (N-DNS-01)">
+                    <span data-dot class="status-dot bg-soft"></span>Pi-hole
                 </span>
                 <span class="text-line">|</span>
-                <span id="pill-heroesvaultBackend" data-target="heroesvaultBackend" class="inline-flex items-center gap-1.5 text-dim cursor-default" title="HeroesVault Backend (A-BE-01)">
-                    <span data-dot class="status-dot bg-muted"></span>Backend
+                <span id="pill-heroesvaultBackend" data-target="heroesvaultBackend" class="inline-flex items-center gap-1.5 text-soft cursor-default" title="HeroesVault Backend (A-BE-01)">
+                    <span data-dot class="status-dot bg-dim"></span>Backend
                 </span>
-                <span id="pill-jellyfin" data-target="jellyfin" class="inline-flex items-center gap-1.5 text-dim cursor-default" title="Jellyfin (A-JF-01)">
-                    <span data-dot class="status-dot bg-muted"></span>Jellyfin
+                <span id="pill-jellyfin" data-target="jellyfin" class="inline-flex items-center gap-1.5 text-soft cursor-default" title="Jellyfin (A-JF-01)">
+                    <span data-dot class="status-dot bg-dim"></span>Jellyfin
                 </span>
-                <span id="pill-watchtower" data-target="watchtower" class="inline-flex items-center gap-1.5 text-dim cursor-default" title="Watchtower (S-WT-01)">
-                    <span data-dot class="status-dot bg-muted"></span>Watchtower
+                <span id="pill-watchtower" data-target="watchtower" class="inline-flex items-center gap-1.5 text-soft cursor-default" title="Watchtower (S-WT-01)">
+                    <span data-dot class="status-dot bg-dim"></span>Watchtower
                 </span>
             </div>
 
@@ -108,20 +108,20 @@
                 <div class="relative" id="quick-actions-menu">
                     <button type="button" id="quick-actions-btn"
                         aria-haspopup="menu" aria-expanded="false"
-                        class="hdr-btn">
+                        class="hdr-btn rounded-[3px]">
                         <i data-lucide="zap" class="w-3.5 h-3.5 text-accent"></i>
                         <span>Actions</span>
-                        <i data-lucide="chevron-down" class="w-3 h-3 text-dim"></i>
+                        <i data-lucide="chevron-down" class="w-3 h-3 text-soft"></i>
                     </button>
 
                     <div id="quick-actions-dropdown" role="menu"
-                        class="hidden absolute right-0 mt-1 w-56 bg-surface border border-line shadow-xl z-40 text-xs font-mono">
-                        <div class="px-3 py-1.5 text-[10px] uppercase tracking-widest text-dim border-b border-line">
+                        class="hidden absolute right-0 mt-1.5 w-56 bg-raised border border-line rounded-[4px] shadow-xl z-40 text-xs font-mono">
+                        <div class="px-3 py-1.5 text-[10px] uppercase tracking-widest text-soft border-b border-line">
                             DNS &amp; Containers
                         </div>
                         <button type="button" role="menuitem" data-quick-action="pihole-toggle"
                             class="qa-item">
-                            <i data-lucide="shield-ban" class="w-3.5 h-3.5 text-red-400"></i>
+                            <i data-lucide="shield-ban" class="w-3.5 h-3.5 text-rose-400"></i>
                             <span id="menu-pihole-label">Pause Pi-hole (5m)</span>
                         </button>
                         <button type="button" role="menuitem" data-quick-action="flush-cache"
@@ -136,11 +136,11 @@
                         </button>
                         <button type="button" role="menuitem" data-quick-action="restart-unifi"
                             class="qa-item">
-                            <i data-lucide="rotate-cw" class="w-3.5 h-3.5 text-blue-400"></i>
+                            <i data-lucide="rotate-cw" class="w-3.5 h-3.5 text-sky-400"></i>
                             <span>Restart UniFi Controller</span>
                         </button>
                         <div class="border-t border-line"></div>
-                        <div class="px-3 py-1.5 text-[10px] uppercase tracking-widest text-dim border-b border-line">
+                        <div class="px-3 py-1.5 text-[10px] uppercase tracking-widest text-soft border-b border-line">
                             Telemetry &amp; Alerts
                         </div>
                         <button type="button" role="menuitem" data-quick-action="sync-now"
@@ -150,11 +150,11 @@
                         </button>
                         <button type="button" role="menuitem" data-quick-action="ack-alerts"
                             class="qa-item">
-                            <i data-lucide="check-check" class="w-3.5 h-3.5 text-green-400"></i>
+                            <i data-lucide="check-check" class="w-3.5 h-3.5 text-teal-400"></i>
                             <span>Acknowledge All Alerts</span>
                         </button>
                         <button type="button" role="menuitem" data-quick-action="jump-errors"
-                            class="qa-item text-amber-400 hover:text-amber-300">
+                            class="qa-item text-orange-400 hover:text-orange-300">
                             <i data-lucide="bell-ring" class="w-3.5 h-3.5"></i>
                             <span>Inspect Error Feed</span>
                         </button>
@@ -163,8 +163,8 @@
 
                 <!-- Live Toggle -->
                 <button type="button" id="live-toggle-btn"
-                    class="live-btn">
-                    <span id="live-pulse" class="live-pulse bg-green-400"></span>
+                    class="live-btn rounded-[3px]">
+                    <span id="live-pulse" class="live-pulse bg-teal-400"></span>
                     <span id="live-toggle-text" class="font-mono text-xs">Live (3s)</span>
                 </button>
             </div>
@@ -181,8 +181,8 @@
                 <!-- SECTION: Infrastructure & Network -->
                 <section class="p-4 sm:p-5">
                     <div class="flex items-center justify-between mb-4">
-                        <h2 class="section-label">Infrastructure &amp; Network</h2>
-                        <span id="last-sync-label" class="font-mono text-xs text-dim">Last synced: Just now</span>
+                        <h2 class="section-label text-body">Infrastructure &amp; Network</h2>
+                        <span id="last-sync-label" class="font-mono text-xs text-soft">Last synced: Just now</span>
                     </div>
 
                     <!-- Row 1: EdgeRouter + ProCurve -->
@@ -202,37 +202,37 @@
                 <section id="error-panel-section" class="p-4 sm:p-5">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
                         <div class="flex flex-wrap items-center gap-3">
-                            <h2 class="section-label">Event &amp; Error Stream</h2>
+                            <h2 class="section-label text-body">Event &amp; Error Stream</h2>
                             <div class="flex items-center gap-2 font-mono text-xs">
-                                <span id="alert-count-badge" class="text-body">0 Active</span>
-                                <span class="text-muted">·</span>
-                                <span id="alert-error-count" class="text-red-400">0 Error</span>
-                                <span class="text-muted">·</span>
-                                <span id="alert-warning-count" class="text-amber-400">0 Warn</span>
+                                <span id="alert-count-badge" class="text-bright">0 Active</span>
+                                <span class="text-soft">·</span>
+                                <span id="alert-error-count" class="text-rose-400">0 Error</span>
+                                <span class="text-soft">·</span>
+                                <span id="alert-warning-count" class="text-orange-400">0 Warn</span>
                             </div>
                         </div>
 
                         <div class="flex flex-wrap items-center gap-2">
                             <div class="inline-flex items-center gap-0.5 font-mono text-xs">
                                 <button type="button" data-filter="all"
-                                    class="alert-filter-btn filter-active px-2.5 py-1">All</button>
+                                    class="alert-filter-btn filter-active px-2.5 py-1 rounded-[3px]">All</button>
                                 <button type="button" data-filter="error"
-                                    class="alert-filter-btn px-2.5 py-1 text-soft hover:text-bright">Errors</button>
+                                    class="alert-filter-btn px-2.5 py-1 rounded-[3px] text-soft hover:text-bright">Errors</button>
                                 <button type="button" data-filter="warning"
-                                    class="alert-filter-btn px-2.5 py-1 text-soft hover:text-bright">Warnings</button>
+                                    class="alert-filter-btn px-2.5 py-1 rounded-[3px] text-soft hover:text-bright">Warnings</button>
                                 <button type="button" data-filter="info"
-                                    class="alert-filter-btn px-2.5 py-1 text-soft hover:text-bright">Info</button>
+                                    class="alert-filter-btn px-2.5 py-1 rounded-[3px] text-soft hover:text-bright">Info</button>
                             </div>
                             <button type="button" id="ack-all-btn"
-                                class="hdr-btn text-soft">
-                                <i data-lucide="check-check" class="w-3.5 h-3.5 text-green-400"></i>
+                                class="hdr-btn rounded-[3px] text-body">
+                                <i data-lucide="check-check" class="w-3.5 h-3.5 text-teal-400"></i>
                                 <span>Acknowledge</span>
                             </button>
                         </div>
                     </div>
 
                     <div id="alerts-feed" class="space-y-px max-h-56 overflow-y-auto">
-                        <div class="py-8 text-center text-dim font-mono text-xs">
+                        <div class="py-8 text-center text-soft font-mono text-xs">
                             No active alerts.
                         </div>
                     </div>
@@ -241,10 +241,10 @@
             </div>
 
             <!-- RIGHT RAIL: 3 cols -->
-            <aside class="xl:col-span-3 p-4 sm:p-5 min-w-0 bg-surface/50">
+            <aside class="xl:col-span-3 p-4 sm:p-5 min-w-0 bg-surface">
                 <div class="flex items-center justify-between mb-4">
-                    <h2 class="section-label">Containers (<span id="docker-running-count">—</span>)</h2>
-                    <span id="docker-network-label" class="font-mono text-xs text-dim truncate">Bridge / br0</span>
+                    <h2 class="section-label text-body">Containers (<span id="docker-running-count">—</span>)</h2>
+                    <span id="docker-network-label" class="font-mono text-xs text-soft truncate">Bridge / br0</span>
                 </div>
 
                 <div class="divide-y divide-line">
@@ -260,10 +260,10 @@
     </main>
 
     <!-- Footer -->
-    <footer class="border-t border-line py-2 px-4 sm:px-6">
-        <div class="max-w-[1920px] mx-auto flex items-center justify-between gap-2 font-mono text-xs text-dim">
+    <footer class="border-t border-line bg-surface py-2.5 px-4 sm:px-6">
+        <div class="max-w-[1920px] mx-auto flex items-center justify-between gap-2 font-mono text-xs text-soft">
             <div>RACKWATCH (A-DB-01)</div>
-            <div>Poll: <span id="footer-poll-interval" class="text-soft">3000ms</span> &nbsp;·&nbsp; <span id="footer-runtime-state" class="text-green-400">Connected</span></div>
+            <div>Poll: <span id="footer-poll-interval" class="text-body">3000ms</span> &nbsp;·&nbsp; <span id="footer-runtime-state" class="text-teal-400">Connected</span></div>
         </div>
     </footer>
 

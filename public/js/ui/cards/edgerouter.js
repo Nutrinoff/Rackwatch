@@ -20,45 +20,45 @@ function renderEdgeRouterLeases(data) {
   if (staticCountEl) staticCountEl.textContent = String(staticLeases.length);
 
   if (activeTabBtn && staticTabBtn) {
-    const baseTabClass = 'px-2 py-0.5 rounded-md text-[11px] font-mono whitespace-nowrap shrink-0 transition';
+    const baseTabClass = 'tab-btn whitespace-nowrap shrink-0';
     activeTabBtn.className = erxLeaseTab === 'active'
-      ? `${baseTabClass} bg-slate-800 text-white`
-      : `${baseTabClass} text-slate-400 hover:text-white`;
+      ? `${baseTabClass} tab-active`
+      : baseTabClass;
     staticTabBtn.className = erxLeaseTab === 'static'
-      ? `${baseTabClass} bg-slate-800 text-white`
-      : `${baseTabClass} text-slate-400 hover:text-white`;
+      ? `${baseTabClass} tab-active`
+      : baseTabClass;
   }
 
   if (!data) {
     if (legendEl) legendEl.textContent = 'Offline';
-    listEl.innerHTML = '<div class="text-center py-3 text-slate-500">No router lease data available.</div>';
+    listEl.innerHTML = '<div class="text-center py-3 text-soft">No router lease data available.</div>';
     return;
   }
 
   if (erxLeaseTab === 'static') {
     if (legendEl) {
-      legendEl.innerHTML = '<span class="text-emerald-400">● active</span> <span class="text-slate-600 ml-1">● sleepy</span>';
+      legendEl.innerHTML = '<span class="text-teal-400">■ active</span> <span class="text-soft ml-1.5">■ sleepy</span>';
     }
 
     if (staticLeases.length === 0) {
-      listEl.innerHTML = '<div class="text-center py-3 text-slate-500">No static DHCP leases configured.</div>';
+      listEl.innerHTML = '<div class="text-center py-3 text-soft">No static DHCP leases configured.</div>';
       return;
     }
 
     listEl.innerHTML = staticLeases.map((lease) => {
       const inUse = Boolean(lease.inUse);
       const rowClass = inUse
-        ? 'bg-emerald-950/20 border-emerald-500/30 text-slate-200'
-        : 'bg-slate-900/45 border-slate-800/90 text-slate-500';
-      const dotClass = inUse ? 'bg-emerald-400 glow-green' : 'bg-slate-600';
-      const ipClass = inUse ? 'text-emerald-300 font-semibold' : 'text-slate-500';
+        ? 'bg-teal-950/20 border-teal-500/30 text-bright'
+        : 'bg-raised/60 border-line text-soft';
+      const dotClass = inUse ? 'bg-teal-400 glow-green' : 'bg-muted';
+      const ipClass = inUse ? 'text-teal-300 font-semibold' : 'text-soft';
       const stateLabel = inUse ? 'active' : 'sleepy';
-      const stateClass = inUse ? 'text-emerald-400' : 'text-slate-600';
+      const stateClass = inUse ? 'text-teal-400' : 'text-soft';
 
       return `
-        <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded border ${rowClass}">
+        <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-[2px] border ${rowClass}">
           <div class="flex items-center gap-2 min-w-0">
-            <span class="w-1.5 h-1.5 rounded-full shrink-0 ${dotClass}"></span>
+            <span class="status-dot ${dotClass}"></span>
             <span class="truncate">${escapeHtml(lease.name || lease.mac || 'static-host')}</span>
           </div>
           <div class="flex items-center gap-2.5 shrink-0 text-[11px]">
@@ -74,16 +74,16 @@ function renderEdgeRouterLeases(data) {
   if (legendEl) legendEl.textContent = 'Dynamic DHCP';
 
   if (activeLeases.length === 0) {
-    listEl.innerHTML = '<div class="text-center py-3 text-slate-500">No active DHCP leases.</div>';
+    listEl.innerHTML = '<div class="text-center py-3 text-soft">No active DHCP leases.</div>';
     return;
   }
 
   listEl.innerHTML = activeLeases.map((lease) => {
     const label = lease.hostname || lease.mac || 'dhcp-client';
     return `
-      <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded border border-slate-800/90 bg-slate-900/60 text-slate-300">
+      <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-[2px] border border-line bg-raised/70 text-body">
         <span class="truncate">${escapeHtml(label)}</span>
-        <span class="text-[11px] text-sky-400 shrink-0">${escapeHtml(lease.ip || '—')}</span>
+        <span class="text-[11px] text-accent shrink-0">${escapeHtml(lease.ip || '—')}</span>
       </div>
     `;
   }).join('');
@@ -149,10 +149,10 @@ export function applyEdgeRouterCard(edgeRes) {
   const subtitleEl = document.getElementById('erx-subtitle');
   if (subtitleEl) {
     const wanIf = data?.wanIf ?? raw.wanIf ?? 'eth0';
-    const hostLabel = data?.hostname ? `host: ${data.hostname} • ` : '';
+    const hostLabel = data?.hostname ? `host: ${data.hostname} · ` : '';
     subtitleEl.textContent = edgeRes?.ok
-      ? `${hostLabel}WAN: ${wanIf} • Live telemetry`
-      : 'Gateway • Awaiting telemetry';
+      ? `${hostLabel}WAN: ${wanIf} · Live telemetry`
+      : 'Gateway · Awaiting telemetry';
   }
 
   const wanIpEl = document.getElementById('erx-wan-ip');
@@ -164,11 +164,11 @@ export function applyEdgeRouterCard(edgeRes) {
   if (wanIpEl) {
     wanIpEl.textContent = lanIp ?? '—';
     wanIpEl.className = lanIp
-      ? 'font-mono text-sm font-semibold text-white mt-0.5'
-      : 'font-mono text-sm font-semibold text-slate-300 mt-0.5';
+      ? 'data-value text-bright mt-0.5'
+      : 'data-value text-soft mt-0.5';
   }
   if (upstreamGwEl) {
-    upstreamGwEl.textContent = `WAN GW: ${upstreamIp ?? '—'} • ${wanIf}`;
+    upstreamGwEl.textContent = `WAN GW: ${upstreamIp ?? '—'} · ${wanIf}`;
   }
 
   const leaseSummaryEl = document.getElementById('erx-lease-summary');
@@ -180,7 +180,7 @@ export function applyEdgeRouterCard(edgeRes) {
       : (typeof data?.dhcpLeaseCount === 'number' ? data.dhcpLeaseCount : null);
     const staticCount = Array.isArray(data?.staticLeases) ? data.staticLeases.length : 0;
     leaseSummaryEl.textContent = activeCount !== null
-      ? `${activeCount} active • ${staticCount} static`
+      ? `${activeCount} active · ${staticCount} static`
       : '—';
   }
 

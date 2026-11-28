@@ -14,9 +14,9 @@ function renderUniFiCardDetails() {
       const onlineAps = data.onlineApCount ?? aps.filter((a) => a.state === 'online').length;
       const totalAps = data.apCount ?? aps.length;
       const clients = data.clientCount ?? data.totalClientCount ?? allClients.length;
-      subtitleEl.textContent = `${data.host || 'UniFi'} • ${onlineAps}/${totalAps} APs • ${clients} wireless clients`;
+      subtitleEl.textContent = `${data.host || 'UniFi'} · ${onlineAps}/${totalAps} APs · ${clients} wireless clients`;
     } else {
-      subtitleEl.textContent = 'Wireless & Clients • Awaiting telemetry';
+      subtitleEl.textContent = 'Wireless & Clients · Awaiting telemetry';
     }
   }
 
@@ -62,7 +62,7 @@ function renderUniFiCardDetails() {
     if (cli24gEl) cli24gEl.textContent = '—';
     if (util24gEl) util24gEl.textContent = '—';
     if (clientsListEl) {
-      clientsListEl.innerHTML = '<div class="bg-obsidian/60 border border-slateBorder/70 rounded-lg px-3 py-3 text-center font-mono text-slate-500">No wireless client telemetry yet.</div>';
+      clientsListEl.innerHTML = '<div class="py-2 text-center font-mono text-soft">No wireless client telemetry yet.</div>';
     }
     return;
   }
@@ -74,11 +74,11 @@ function renderUniFiCardDetails() {
   const ap = aps[unifiSelectedApIdx];
   const stateLabel = ap.state === 'online' ? 'Online' : 'Offline';
   const apClientsCount = ap.clients ?? 0;
-  const apUp = ap.uptime ? ` • Up ${ap.uptime}` : '';
-  const apSat = typeof ap.satisfaction === 'number' ? ` • Exp ${ap.satisfaction}%` : '';
+  const apUp = ap.uptime ? ` · Up ${ap.uptime}` : '';
+  const apSat = typeof ap.satisfaction === 'number' ? ` · Exp ${ap.satisfaction}%` : '';
 
   if (labelEl) {
-    labelEl.innerHTML = `${escapeHtml(ap.name || ap.mac || 'AP')} <span class="text-slate-400 font-normal">(${escapeHtml(ap.model || 'UAP')} • ${escapeHtml(ap.ip || '—')} • ${stateLabel} • ${apClientsCount} sta${escapeHtml(apUp)}${escapeHtml(apSat)})</span>`;
+    labelEl.innerHTML = `${escapeHtml(ap.name || ap.mac || 'AP')} · <span id="unifi-ap-selector-meta" class="text-soft font-normal">${escapeHtml(ap.model || 'UAP')} · ${escapeHtml(ap.ip || '—')} · ${stateLabel} · ${apClientsCount} sta${escapeHtml(apUp)}${escapeHtml(apSat)}</span>`;
   }
   if (indexEl) {
     indexEl.textContent = `${unifiSelectedApIdx + 1}/${aps.length}`;
@@ -107,18 +107,18 @@ function renderUniFiCardDetails() {
     const shownClients = matched.length > 0 ? matched : (aps.length === 1 ? allClients : []);
 
     if (shownClients.length === 0) {
-      clientsListEl.innerHTML = '<div class="bg-obsidian/60 border border-slateBorder/70 rounded-lg px-3 py-3 text-center font-mono text-slate-500">No active wireless clients on this AP.</div>';
+      clientsListEl.innerHTML = '<div class="py-2 text-center font-mono text-soft">No active wireless clients on this AP.</div>';
     } else {
       clientsListEl.innerHTML = shownClients.map((c) => {
-        const bandBadge = c.band === '24g' ? '2.4 GHz' : '5 GHz';
+        const bandLabel = c.band === '24g' ? '2.4 GHz' : '5 GHz';
         const sigText = typeof c.signal === 'number' ? `${c.signal} dBm` : '—';
         return `
-          <div class="flex items-center justify-between gap-2 bg-obsidian/70 border border-slateBorder/80 rounded-lg px-3 py-2 font-mono">
+          <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-[2px] border border-line bg-raised/70 font-mono">
             <div class="min-w-0">
-              <div class="text-slate-200 truncate">${escapeHtml(c.name)}</div>
-              <div class="text-[10px] text-slate-500 truncate">${escapeHtml(c.ip)} • ${escapeHtml(bandBadge)}</div>
+              <div class="text-bright truncate">${escapeHtml(c.name)}</div>
+              <div class="text-[11px] text-soft truncate">${escapeHtml(c.ip)} · ${escapeHtml(bandLabel)}</div>
             </div>
-            <span class="text-[11px] text-sky-400 shrink-0">${escapeHtml(sigText)}</span>
+            <span class="text-[11px] text-accent shrink-0">${escapeHtml(sigText)}</span>
           </div>
         `;
       }).join('');
@@ -155,10 +155,10 @@ export function applyUniFiCard(unifiRes) {
     const port = data?.port || '8443';
     if (ok) {
       const host = data?.host ? `${data.host}:${port}` : `:${port}`;
-      const site = data?.site ? ` • Site: ${data.site}` : '';
+      const site = data?.site ? ` · Site: ${data.site}` : '';
       metaEl.textContent = `${host}${site}`;
     } else {
-      metaEl.textContent = `:${port} • ${unifiRes?.error || 'Awaiting telemetry'}`;
+      metaEl.textContent = `:${port} · ${unifiRes?.error || 'Awaiting telemetry'}`;
     }
   }
 

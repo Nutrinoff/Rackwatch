@@ -30,17 +30,17 @@ function applyPiholeButtonUi(disabled, secondsLeft = 300) {
   if (!badge || !dot || !statusText || !btn || !btnLabel) return;
 
   if (disabled) {
-    badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-mono bg-amber-500/15 text-amber-400 border border-amber-500/30';
-    dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400 glow-amber';
+    badge.className = 'status-badge text-orange-400';
+    dot.className = 'status-dot bg-orange-400 glow-amber';
     statusText.textContent = 'Paused';
-    btn.className = 'w-full py-2 px-3 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-xs font-medium flex items-center justify-center gap-2 transition';
-    btnLabel.textContent = `Resume Blocking (${mins}:${secs})`;
+    btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[3px] font-mono text-[11px] border border-teal-500/30 bg-teal-500/10 text-teal-300 hover:bg-teal-500/20 transition';
+    btnLabel.textContent = `Resume (${mins}:${secs})`;
   } else {
-    badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/20';
-    dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400 glow-green';
+    badge.className = 'status-badge text-teal-400';
+    dot.className = 'status-dot bg-teal-400 glow-green';
     statusText.textContent = 'Blocking';
-    btn.className = 'w-full py-2 px-3 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-300 text-xs font-medium flex items-center justify-center gap-2 transition';
-    btnLabel.textContent = 'Disable Blocking (5m)';
+    btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[3px] font-mono text-[11px] border border-line bg-raised text-body hover:text-bright hover:border-muted transition';
+    btnLabel.textContent = 'Pause 5m';
   }
 }
 
@@ -162,6 +162,6 @@ export function triggerWatchtowerScan() {
 
   setTimeout(() => {
     btn.disabled = false;
-    text.textContent = 'Trigger Scan Now';
+    text.textContent = 'Scan Now';
   }, 1000);
 }

@@ -2,12 +2,12 @@
     <!-- Header -->
     <div class="flex items-start justify-between gap-2">
         <div class="flex items-center gap-2 min-w-0">
-            <div class="svc-icon bg-blue-500/10 text-blue-400">
+            <div class="svc-icon bg-sky-500/10 text-sky-400">
                 <i data-lucide="radio-tower" class="w-3.5 h-3.5"></i>
             </div>
             <div class="min-w-0">
-                <div class="font-600 text-bright text-xs truncate">UniFi Network</div>
-                <div id="unifi-container-meta" class="font-mono text-[10px] text-soft truncate mt-0.5">:8443 · Awaiting telemetry</div>
+                <div class="font-semibold text-bright text-xs truncate">UniFi Network</div>
+                <div id="unifi-container-meta" class="font-mono text-[11px] text-soft truncate mt-0.5">:8443 · Awaiting telemetry</div>
             </div>
         </div>
         <span id="unifi-docker-badge" class="status-badge">
@@ -29,13 +29,13 @@
     </div>
 
     <!-- Uptime + Restart -->
-    <div class="flex items-center justify-between pt-1 border-t border-line">
-        <div class="font-mono text-[10px] text-dim">
-            Uptime: <span id="unifi-inform" class="text-soft">—</span>
+    <div class="flex items-center justify-between pt-2 border-t border-line">
+        <div class="font-mono text-[11px] text-soft">
+            Uptime: <span id="unifi-inform" class="text-body">—</span>
         </div>
         <button type="button" id="unifi-restart-btn" data-container="UniFi Controller"
-            class="inline-flex items-center gap-1.5 px-2 py-1 font-mono text-[10px] border border-line bg-raised text-soft hover:text-bright hover:border-muted transition">
-            <i data-lucide="rotate-cw" class="w-3 h-3"></i>
+            class="inline-flex items-center gap-1.5 px-2 py-1 rounded-[3px] font-mono text-[11px] border border-line bg-raised text-body hover:text-bright hover:border-muted transition">
+            <i data-lucide="rotate-cw" class="w-3 h-3 text-soft"></i>
             <span>Restart</span>
         </button>
     </div>

@@ -1,35 +1,38 @@
 /* ============================================================
    Rackwatch – Global Styles
-   Design: IBM Plex Sans/Mono, near-black base, cool status colors
+   Design: IBM Plex Sans/Mono, slate-charcoal base, teal/apricot/coral status
    ============================================================ */
 
 :root {
-    --base:    #0a0c10;
-    --surface: #0f1217;
-    --raised:  #141820;
-    --line:    #1e2531;
-    --muted:   #2d3748;
-    --dim:     #4a5568;
-    --soft:    #718096;
-    --body:    #a0aec0;
-    --bright:  #e2e8f0;
+    --base:    #11151d;
+    --surface: #161b26;
+    --raised:  #1d2433;
+    --line:    #283246;
+    --muted:   #364259;
+    --dim:     #64748b;
+    --soft:    #94a3b8;
+    --body:    #cbd5e1;
+    --bright:  #f1f5f9;
     --accent:  #38bdf8;
-    --green:   #4ade80;
-    --amber:   #fbbf24;
-    --red:     #f87171;
+    --green:   #2dd4bf;
+    --amber:   #fb923c;
+    --red:     #fb7185;
 }
 
 /* ---- Base ---- */
 body {
     background-color: var(--base);
     color: var(--body);
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
     font-size: 13px;
     line-height: 1.5;
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
 }
 
-/* ---- Status dot: small square, more "rack hardware" feel ---- */
+/* ---- Status dot: small square, rack hardware feel ---- */
 .status-dot {
     display: inline-block;
     width: 6px;
@@ -39,17 +42,17 @@ body {
 }
 
 /* ---- Glow helpers (applied by JS) ---- */
-.glow-green { box-shadow: 0 0 6px rgba(74, 222, 128, 0.7); }
-.glow-amber { box-shadow: 0 0 6px rgba(251, 191, 36, 0.7); }
-.glow-red   { box-shadow: 0 0 6px rgba(248, 113, 113, 0.7); }
-.glow-blue  { box-shadow: 0 0 6px rgba(56, 189, 248, 0.7); }
+.glow-green { box-shadow: 0 0 6px rgba(45, 212, 191, 0.55); }
+.glow-amber { box-shadow: 0 0 6px rgba(251, 146, 60, 0.55); }
+.glow-red   { box-shadow: 0 0 6px rgba(251, 113, 133, 0.55); }
+.glow-blue  { box-shadow: 0 0 6px rgba(56, 189, 248, 0.55); }
 
 /* ---- Section label ---- */
 .section-label {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
     font-size: 10px;
     font-weight: 500;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.11em;
     text-transform: uppercase;
     color: var(--soft);
 }
@@ -60,17 +63,19 @@ body {
     align-items: center;
     gap: 5px;
     padding: 4px 10px;
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
     font-size: 11px;
     color: var(--body);
     border: 1px solid var(--line);
+    border-radius: 3px;
     background: transparent;
     cursor: pointer;
-    transition: background 0.12s, color 0.12s;
+    transition: background 0.12s, color 0.12s, border-color 0.12s;
 }
 .hdr-btn:hover {
     background: var(--raised);
     color: var(--bright);
+    border-color: var(--muted);
 }
 
 /* ---- Quick Actions dropdown items ---- */
@@ -80,7 +85,7 @@ body {
     align-items: center;
     gap: 8px;
     padding: 7px 12px;
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
     font-size: 11px;
     color: var(--body);
     background: transparent;
@@ -100,15 +105,16 @@ body {
     align-items: center;
     gap: 6px;
     padding: 4px 10px;
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
     font-size: 11px;
     color: var(--green);
-    border: 1px solid rgba(74, 222, 128, 0.2);
-    background: rgba(74, 222, 128, 0.06);
+    border: 1px solid rgba(45, 212, 191, 0.28);
+    border-radius: 3px;
+    background: rgba(45, 212, 191, 0.08);
     cursor: pointer;
-    transition: background 0.12s;
+    transition: background 0.12s, border-color 0.12s;
 }
-.live-btn:hover { background: rgba(74, 222, 128, 0.1); }
+.live-btn:hover { background: rgba(45, 212, 191, 0.14); }
 .live-btn.paused {
     color: var(--soft);
     border-color: var(--line);
@@ -127,6 +133,7 @@ body {
 .rw-card {
     background: var(--surface);
     border: 1px solid var(--line);
+    border-radius: 4px;
     padding: 14px;
     display: flex;
     flex-direction: column;
@@ -146,7 +153,7 @@ body {
 
 /* ---- Card title ---- */
 .card-title {
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
     font-size: 13px;
     font-weight: 600;
     color: var(--bright);
@@ -155,19 +162,19 @@ body {
 
 /* ---- Card subtitle ---- */
 .card-sub {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
     font-size: 11px;
     color: var(--soft);
     margin-top: 2px;
 }
 
-/* ---- Inline status badge (icon+dot+text) ---- */
+/* ---- Inline status badge (dot + text, no pill) ---- */
 .status-badge {
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 10px;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11px;
     color: var(--soft);
     flex-shrink: 0;
     padding-top: 2px;
@@ -175,7 +182,7 @@ body {
 
 /* ---- Data label / value pairs ---- */
 .data-label {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
     font-size: 10px;
     color: var(--soft);
     text-transform: uppercase;
@@ -184,16 +191,16 @@ body {
 }
 
 .data-value {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
     font-size: 13px;
     font-weight: 600;
     color: var(--bright);
 }
 
 .data-meta {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 10px;
-    color: var(--dim);
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11px;
+    color: var(--soft);
     margin-top: 2px;
 }
 
@@ -215,7 +222,7 @@ body {
 .svc-icon {
     width: 28px;
     height: 28px;
-    border-radius: 2px;
+    border-radius: 3px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -229,9 +236,10 @@ body {
     justify-content: center;
     gap: 6px;
     padding: 5px 10px;
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
     font-size: 11px;
     border: 1px solid var(--line);
+    border-radius: 3px;
     background: var(--raised);
     color: var(--body);
     cursor: pointer;
@@ -247,10 +255,11 @@ body {
 /* ---- Tab buttons (edgerouter leases) ---- */
 .tab-btn {
     padding: 2px 8px;
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
     font-size: 11px;
     color: var(--soft);
     border: 1px solid transparent;
+    border-radius: 3px;
     background: transparent;
     cursor: pointer;
     transition: all 0.1s;
@@ -266,7 +275,7 @@ body {
 
 /* ---- Alert filter buttons ---- */
 .alert-filter-btn {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
     font-size: 11px;
     color: var(--soft);
     background: transparent;
@@ -286,16 +295,17 @@ body {
     align-items: flex-start;
     gap: 8px;
     padding: 6px 10px;
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
     font-size: 11px;
+    color: var(--body);
     border-left: 2px solid transparent;
     background: var(--surface);
     transition: background 0.1s;
 }
 .alert-item:hover { background: var(--raised); }
-.alert-item.alert-error  { border-left-color: var(--red); }
+.alert-item.alert-error   { border-left-color: var(--red); }
 .alert-item.alert-warning { border-left-color: var(--amber); }
-.alert-item.alert-info   { border-left-color: var(--accent); }
+.alert-item.alert-info    { border-left-color: var(--accent); }
 
 /* ---- Port matrix (ProCurve) ---- */
 .rj45-port {
@@ -330,7 +340,7 @@ body {
 .array-bar-fill.bar-crit { background: var(--red); }
 
 /* ---- Scrollbar ---- */
-::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar { width: 5px; height: 5px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: var(--muted); border-radius: 2px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--dim); }
@@ -341,67 +351,13 @@ body {
     align-items: center;
     gap: 8px;
     padding: 8px 12px;
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
     font-size: 11px;
     color: var(--bright);
     background: var(--raised);
     border: 1px solid var(--line);
     border-left: 3px solid var(--accent);
-    pointer-events: auto;
-    min-width: 220px;
-    max-width: 340px;
-    animation: toast-in 0.15s ease;
-}
-.toast.toast-error  { border-left-color: var(--red); }
-.toast.toast-warn   { border-left-color: var(--amber); }
-.toast.toast-ok     { border-left-color: var(--green); }
-
-@keyframes toast-in {
-    from { opacity: 0; transform: translateX(12px); }
-    to   { opacity: 1; transform: translateX(0); }
-}
-
-
-/* ---- Sparkline SVG ---- */
-.sparkline-wrap {
-    width: 100%;
-    overflow: hidden;
-}
-
-/* ---- Progress bar (Unraid array) ---- */
-.array-bar-track {
-    width: 100%;
-    height: 4px;
-    background: var(--raised);
-    border: 1px solid var(--line);
-    overflow: hidden;
-}
-.array-bar-fill {
-    height: 100%;
-    background: var(--accent);
-    transition: width 0.5s ease;
-}
-.array-bar-fill.bar-warn { background: var(--amber); }
-.array-bar-fill.bar-crit { background: var(--red); }
-
-/* ---- Scrollbar ---- */
-::-webkit-scrollbar { width: 4px; height: 4px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: var(--muted); border-radius: 2px; }
-::-webkit-scrollbar-thumb:hover { background: var(--dim); }
-
-/* ---- Toast ---- */
-.toast {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 12px;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 11px;
-    color: var(--bright);
-    background: var(--raised);
-    border: 1px solid var(--line);
-    border-left: 3px solid var(--accent);
+    border-radius: 3px;
     pointer-events: auto;
     min-width: 220px;
     max-width: 340px;

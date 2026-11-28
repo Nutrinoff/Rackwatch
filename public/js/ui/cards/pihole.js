@@ -1,27 +1,44 @@
 import { setStatusBadge } from '../dom.js';
 
 export function applyPiholeCard(pihole) {
+  const isPaused = Boolean(pihole?.ok && pihole.data?.blocking === false);
+
   setStatusBadge(
     document.getElementById('pihole-status-badge'),
     document.getElementById('pihole-dot'),
     document.getElementById('pihole-status-text'),
     pihole?.ok ? 'online' : (pihole?.status === 'degraded' ? 'degraded' : 'offline'),
-    pihole?.ok ? (pihole.data?.blocking === false ? 'Paused' : 'Online') : (pihole?.error || 'Offline')
+    pihole?.ok ? (isPaused ? 'Paused' : 'Online') : (pihole?.error || 'Offline')
   );
 
-  if (pihole?.ok && pihole.data) {
-    const qEl = document.getElementById('pihole-queries');
-    const bEl = document.getElementById('pihole-blocked-pct');
-    const gEl = document.getElementById('pihole-gravity');
+  const toggleBtnLabel = document.getElementById('pihole-btn-label');
+  if (toggleBtnLabel) {
+    toggleBtnLabel.textContent = isPaused ? 'Resume' : 'Pause 5m';
+  }
 
-    if (qEl && typeof pihole.data.queries === 'number') {
-      qEl.textContent = pihole.data.queries.toLocaleString();
+  const qEl = document.getElementById('pihole-queries');
+  const bEl = document.getElementById('pihole-blocked-pct');
+  const gEl = document.getElementById('pihole-gravity');
+
+  if (pihole?.ok && pihole.data) {
+    if (qEl) {
+      qEl.textContent = typeof pihole.data.queries === 'number'
+        ? pihole.data.queries.toLocaleString()
+        : '—';
     }
-    if (bEl && pihole.data.blockedPct !== undefined) {
-      bEl.textContent = `${pihole.data.blockedPct}%`;
+    if (bEl) {
+      bEl.textContent = pihole.data.blockedPct !== undefined
+        ? `${pihole.data.blockedPct}%`
+        : '—';
     }
-    if (gEl && pihole.data.gravityDomains !== undefined) {
-      gEl.textContent = `${Number(pihole.data.gravityDomains).toLocaleString()} domains`;
+    if (gEl) {
+      gEl.textContent = pihole.data.gravityDomains !== undefined
+        ? `${Number(pihole.data.gravityDomains).toLocaleString()} domains`
+        : '—';
     }
+  } else {
+    if (qEl) qEl.textContent = '—';
+    if (bEl) bEl.textContent = '—';
+    if (gEl) gEl.textContent = '—';
   }
 }

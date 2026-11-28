@@ -17,18 +17,21 @@ export function showToast(message, type = 'info') {
   if (!container) return;
 
   const toast = document.createElement('div');
-  let colors = 'bg-slateCard border-slate-700 text-slate-200';
+  let variantClass = '';
   let icon = 'info';
 
   if (type === 'success') {
-    colors = 'bg-emerald-950/90 border-emerald-500/40 text-emerald-200';
+    variantClass = 'toast-ok';
     icon = 'check-circle-2';
-  } else if (type === 'warning' || type === 'error') {
-    colors = 'bg-rose-950/90 border-rose-500/40 text-rose-200';
+  } else if (type === 'warning') {
+    variantClass = 'toast-warn';
+    icon = 'alert-triangle';
+  } else if (type === 'error') {
+    variantClass = 'toast-error';
     icon = 'alert-octagon';
   }
 
-  toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-2.5 rounded-lg border shadow-2xl text-xs font-medium backdrop-blur-md transition-all duration-300 translate-y-2 opacity-0 ${colors}`;
+  toast.className = `toast ${variantClass} translate-y-2 opacity-0 transition-all duration-200`;
   toast.innerHTML = `<i data-lucide="${icon}" class="w-4 h-4 shrink-0"></i><span>${escapeHtml(message)}</span>`;
 
   container.appendChild(toast);
@@ -40,29 +43,29 @@ export function showToast(message, type = 'info') {
 
   setTimeout(() => {
     toast.classList.add('translate-y-2', 'opacity-0');
-    setTimeout(() => toast.remove(), 300);
+    setTimeout(() => toast.remove(), 200);
   }, 3200);
 }
 
 const BADGE_STYLES = {
   unknown: {
-    badge: 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono font-medium bg-slate-800/90 text-slate-400 border border-slate-700',
-    dot: 'w-2 h-2 rounded-full bg-slate-500',
+    badge: 'status-badge text-soft',
+    dot: 'status-dot bg-muted',
     defaultText: 'Unknown',
   },
   online: {
-    badge: 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20',
-    dot: 'w-2 h-2 rounded-full bg-emerald-400 glow-green',
+    badge: 'status-badge text-teal-400',
+    dot: 'status-dot bg-teal-400 glow-green',
     defaultText: 'Online',
   },
   degraded: {
-    badge: 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono font-medium bg-amber-500/15 text-amber-300 border border-amber-500/30',
-    dot: 'w-2 h-2 rounded-full bg-amber-400 glow-amber',
+    badge: 'status-badge text-orange-400',
+    dot: 'status-dot bg-orange-400 glow-amber',
     defaultText: 'Degraded',
   },
   offline: {
-    badge: 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono font-medium bg-rose-500/15 text-rose-400 border border-rose-500/30',
-    dot: 'w-2 h-2 rounded-full bg-rose-400 glow-red',
+    badge: 'status-badge text-rose-400',
+    dot: 'status-dot bg-rose-400 glow-red',
     defaultText: 'Offline',
   },
 };
@@ -84,17 +87,17 @@ export function setHeaderPill(pillKey, targetResult) {
   const status = targetResult?.status ?? 'unknown';
 
   if (ok) {
-    pill.className = 'inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20';
-    if (dot) dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400 glow-green';
+    pill.className = 'inline-flex items-center gap-1.5 text-teal-400 cursor-default';
+    if (dot) dot.className = 'status-dot bg-teal-400 glow-green';
   } else if (status === 'degraded') {
-    pill.className = 'inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30';
-    if (dot) dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400 glow-amber';
+    pill.className = 'inline-flex items-center gap-1.5 text-orange-400 cursor-default';
+    if (dot) dot.className = 'status-dot bg-orange-400 glow-amber';
   } else if (status === 'offline' || status === 'error') {
-    pill.className = 'inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-400 border border-rose-500/30';
-    if (dot) dot.className = 'w-1.5 h-1.5 rounded-full bg-rose-400 glow-red';
+    pill.className = 'inline-flex items-center gap-1.5 text-rose-400 cursor-default';
+    if (dot) dot.className = 'status-dot bg-rose-400 glow-red';
   } else {
-    pill.className = 'inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-slate-800/90 text-slate-400 border border-slate-700';
-    if (dot) dot.className = 'w-1.5 h-1.5 rounded-full bg-slate-500';
+    pill.className = 'inline-flex items-center gap-1.5 text-soft cursor-default';
+    if (dot) dot.className = 'status-dot bg-muted';
   }
 }
 
@@ -108,20 +111,20 @@ export function setPollingIndicator(enabled, intervalMs = 3000) {
   if (intervalEl) intervalEl.textContent = `${intervalMs}ms`;
 
   if (enabled) {
-    if (btn) btn.className = 'flex items-center gap-2 px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-medium hover:bg-emerald-500/20 transition';
-    if (pulse) pulse.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-ping';
+    if (btn) btn.className = 'live-btn rounded-[3px]';
+    if (pulse) pulse.className = 'live-pulse bg-teal-400 animate-ping';
     if (text) text.textContent = `Live (${Math.max(1, Math.round(intervalMs / 1000))}s)`;
     if (runtimeEl) {
       runtimeEl.textContent = 'Polling';
-      runtimeEl.className = 'text-emerald-400';
+      runtimeEl.className = 'text-teal-400';
     }
   } else {
-    if (btn) btn.className = 'flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slateCard border border-slate-700 text-slate-400 text-xs font-medium hover:text-white transition';
-    if (pulse) pulse.className = 'w-2 h-2 rounded-full bg-slate-500';
+    if (btn) btn.className = 'live-btn paused rounded-[3px]';
+    if (pulse) pulse.className = 'live-pulse bg-muted';
     if (text) text.textContent = 'Paused';
     if (runtimeEl) {
       runtimeEl.textContent = 'Paused';
-      runtimeEl.className = 'text-slate-400';
+      runtimeEl.className = 'text-soft';
     }
   }
 }

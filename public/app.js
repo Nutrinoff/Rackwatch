@@ -241,9 +241,7 @@ function bindEvents() {
     btn.addEventListener('click', () => {
       state.filter = btn.dataset.filter;
       document.querySelectorAll('.alert-filter-btn').forEach((b) => {
-        b.className = b.dataset.filter === state.filter
-          ? 'alert-filter-btn px-2.5 py-1 rounded-md bg-slate-800 text-white transition'
-          : 'alert-filter-btn px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition';
+        b.classList.toggle('filter-active', b.dataset.filter === state.filter);
       });
       syncAlerts();
     });
@@ -262,6 +260,11 @@ function bindEvents() {
   const backendRestartBtn = document.getElementById('backend-restart-btn');
   backendRestartBtn?.addEventListener('click', () => {
     restartContainer(backendRestartBtn.dataset.container || 'HeroesVault Backend', 'backend-restart-btn');
+  });
+
+  const jellyfinRestartBtn = document.getElementById('jellyfin-restart-btn');
+  jellyfinRestartBtn?.addEventListener('click', () => {
+    restartContainer(jellyfinRestartBtn.dataset.container || 'Jellyfin', 'jellyfin-restart-btn');
   });
 
   document.getElementById('watchtower-scan-btn')?.addEventListener('click', triggerWatchtowerScan);

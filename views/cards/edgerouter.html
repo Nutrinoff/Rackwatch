@@ -36,7 +36,7 @@
         <!-- DHCP Leases -->
         <div class="md:col-span-7 md:pl-4 md:border-l md:border-line flex flex-col">
             <div class="flex items-center justify-between gap-2 mb-2 shrink-0">
-                <div class="inline-flex gap-0.5">
+                <div class="inline-flex gap-1">
                     <button type="button" id="erx-tab-active" data-erx-tab="active"
                         class="tab-btn tab-active">
                         Active (<span id="erx-active-count">0</span>)
@@ -46,10 +46,10 @@
                         Static (<span id="erx-static-count">0</span>)
                     </button>
                 </div>
-                <span id="erx-lease-legend" class="font-mono text-[10px] text-dim truncate">Dynamic DHCP</span>
+                <span id="erx-lease-legend" class="font-mono text-[11px] text-soft truncate">Dynamic DHCP</span>
             </div>
-            <div id="erx-leases-list" class="space-y-0.5 h-[10rem] overflow-y-auto font-mono text-xs text-soft">
-                <div class="text-center py-3 text-dim">Awaiting DHCP leases...</div>
+            <div id="erx-leases-list" class="space-y-0.5 h-[10rem] overflow-y-auto font-mono text-xs text-body">
+                <div class="text-center py-3 text-soft">Awaiting DHCP leases...</div>
             </div>
         </div>
     </div>

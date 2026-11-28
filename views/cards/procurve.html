@@ -2,7 +2,7 @@
     <!-- Header -->
     <div class="card-header">
         <div class="flex items-center gap-2.5 min-w-0">
-            <div class="svc-icon bg-green-500/10 text-green-400">
+            <div class="svc-icon bg-teal-500/10 text-teal-400">
                 <i data-lucide="git-commit-horizontal" class="w-4 h-4"></i>
             </div>
             <div class="min-w-0">
@@ -11,44 +11,44 @@
             </div>
         </div>
         <!-- Legend -->
-        <div class="flex items-center gap-3 font-mono text-[10px] shrink-0">
-            <span class="flex items-center gap-1 text-green-400">
-                <span class="w-2 h-2 bg-green-500" style="border-radius:1px"></span>1 Gbps
+        <div class="flex items-center gap-3 font-mono text-[11px] shrink-0">
+            <span class="flex items-center gap-1.5 text-teal-400">
+                <span class="w-2 h-2 bg-teal-500" style="border-radius:1px"></span>1 Gbps
             </span>
-            <span class="flex items-center gap-1 text-amber-400">
-                <span class="w-2 h-2 bg-amber-500" style="border-radius:1px"></span>100 Mbps
+            <span class="flex items-center gap-1.5 text-orange-400">
+                <span class="w-2 h-2 bg-orange-500" style="border-radius:1px"></span>100 Mbps
             </span>
-            <span class="flex items-center gap-1 text-dim">
+            <span class="flex items-center gap-1.5 text-soft">
                 <span class="w-2 h-2 bg-raised border border-muted" style="border-radius:1px"></span>Down
             </span>
         </div>
     </div>
 
     <!-- Switch Chassis Faceplate -->
-    <div class="bg-base border border-line p-2.5">
-        <div class="flex items-center justify-between font-mono text-[10px] text-dim mb-2 px-0.5">
+    <div class="bg-base border border-line rounded-[3px] p-2.5">
+        <div class="flex items-center justify-between font-mono text-[11px] text-soft mb-2 px-0.5">
             <span>ODD TOP / EVEN BOTTOM</span>
-            <span id="switch-summary-meta">ACTIVE: <strong class="text-soft">— / 24</strong></span>
+            <span id="switch-summary-meta">ACTIVE: <strong class="text-body">— / 24</strong></span>
         </div>
         <div id="switch-matrix" class="grid grid-cols-6 sm:grid-rows-2 sm:grid-flow-col sm:grid-cols-12 gap-1.5">
-            <div class="col-span-full py-4 text-center font-mono text-xs text-dim">
+            <div class="col-span-full py-4 text-center font-mono text-xs text-soft">
                 No switch port data loaded yet.
             </div>
         </div>
     </div>
 
     <!-- Port Inspector Bar -->
-    <div id="port-inspector" class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1">
+    <div id="port-inspector" class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-2 border-t border-line">
         <div class="flex items-center gap-2.5 min-w-0">
-            <span id="insp-badge" class="font-mono text-[10px] font-600 text-dim shrink-0">PORT —</span>
+            <span id="insp-badge" class="font-mono text-[11px] font-semibold text-soft shrink-0">PORT —</span>
             <div class="min-w-0">
                 <div id="insp-device" class="card-title truncate text-xs">No port selected</div>
                 <div id="insp-meta" class="data-meta truncate">Hover a port once switch telemetry loads</div>
             </div>
         </div>
         <div class="flex sm:flex-col items-center sm:items-end gap-3 sm:gap-0.5 font-mono text-xs text-soft shrink-0">
-            <div>RX: <span id="insp-rx" class="text-body">—</span></div>
-            <div>TX: <span id="insp-tx" class="text-body">—</span></div>
+            <div>RX: <span id="insp-rx" class="text-bright">—</span></div>
+            <div>TX: <span id="insp-tx" class="text-bright">—</span></div>
         </div>
     </div>
 </div>
