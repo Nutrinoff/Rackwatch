@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A-DB-01 · Rackwatch</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>Rackwatch</h1>
+      <span class="tag">A-DB-01 · LAN</span>
+    </div>
+    <div class="controls">
+      <span id="last-sync" class="mono">mock data</span>
+      <button id="btn-pihole">Pause Pi-hole (5m)</button>
+      <button id="btn-refresh">Refresh Now</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section>
+      <div class="section-head">
+        <h2>Infrastructure &amp; Containers</h2>
+        <span class="meta" id="summary-meta">8 targets</span>
+      </div>
+      <div class="rows" id="target-rows"></div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>HP ProCurve 1810G-24 · Ports</h2>
+        <span class="meta" id="port-detail">Click a port to inspect</span>
+      </div>
+      <div class="ports" id="port-grid"></div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Recent Errors &amp; Alerts</h2>
+        <button id="btn-clear-alerts">Clear Resolved</button>
+      </div>
+      <div id="alert-list"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
