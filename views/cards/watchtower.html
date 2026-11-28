@@ -1,45 +1,42 @@
-<div
-    class="bg-slateCard border border-slateBorder rounded-xl p-5 flex flex-col justify-between shadow-lg hover:border-slate-700 transition">
+<div class="py-3.5 flex flex-col justify-between gap-3">
     <div>
-        <div class="flex items-start justify-between mb-3">
-            <div class="flex items-center gap-2.5">
-                <div
-                    class="w-9 h-9 rounded-lg bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400">
-                    <i data-lucide="eye" class="w-5 h-5"></i>
+        <div class="flex items-start justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-8 h-8 rounded-lg bg-cyan-500/10 flex items-center justify-center text-cyan-400 shrink-0">
+                    <i data-lucide="eye" class="w-4 h-4"></i>
                 </div>
-                <div>
-                    <h3 class="font-semibold text-white text-sm">Watchtower (S-WT-01)</h3>
-                    <p id="watchtower-meta" class="text-[11px] font-mono text-slate-400">Container
+                <div class="min-w-0">
+                    <h3 class="font-semibold text-white text-sm truncate">Watchtower (S-WT-01)</h3>
+                    <p id="watchtower-meta" class="text-[11px] font-mono text-slate-400 truncate mt-0.5">Container
                         Updater</p>
                 </div>
             </div>
             <span id="watchtower-status-badge"
-                class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-mono bg-slate-800/90 text-slate-400 border border-slate-700">
+                class="inline-flex items-center gap-1.5 text-[11px] font-mono text-slate-400 shrink-0 pt-0.5">
                 <span id="watchtower-status-dot" class="w-1.5 h-1.5 rounded-full bg-slate-500"></span>
                 <span id="watchtower-status-text">Unknown</span>
             </span>
         </div>
 
-        <div class="grid grid-cols-2 gap-2.5 my-3">
-            <div class="bg-obsidian/70 border border-slateBorder rounded-lg p-2.5">
+        <div class="grid grid-cols-2 divide-x divide-slateBorder/70 mb-3">
+            <div class="pr-3">
                 <div class="text-[11px] text-slate-400">Monitored</div>
-                <div id="watchtower-monitored"
-                    class="font-mono text-sm font-bold text-slate-300 mt-0.5">—</div>
+                <div id="watchtower-monitored" class="font-mono text-sm font-semibold text-slate-200 mt-0.5">—</div>
             </div>
-            <div class="bg-obsidian/70 border border-slateBorder rounded-lg p-2.5">
+            <div class="pl-3">
                 <div class="text-[11px] text-slate-400">Schedule</div>
-                <div id="watchtower-schedule" class="font-mono text-sm font-bold text-slate-300 mt-0.5">
-                    —</div>
+                <div id="watchtower-schedule" class="font-mono text-sm font-semibold text-slate-200 mt-0.5">—</div>
             </div>
         </div>
-        <div class="text-[11px] font-mono text-slate-400 mb-4 flex justify-between">
+
+        <div class="text-[11px] font-mono text-slate-500 flex justify-between pt-2 border-t border-slateBorder/50">
             <span>Last Scan:</span>
             <span id="watchtower-last-scan" class="text-slate-300">—</span>
         </div>
     </div>
 
     <button type="button" id="watchtower-scan-btn"
-        class="w-full py-2 px-3 rounded-lg bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 text-cyan-300 text-xs font-medium flex items-center justify-center gap-2 transition">
+        class="w-full py-1.5 px-3 rounded-lg bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/25 text-cyan-300 text-xs font-medium flex items-center justify-center gap-2 transition">
         <i id="watchtower-icon" data-lucide="radar" class="w-3.5 h-3.5"></i>
         <span id="watchtower-btn-text">Trigger Scan Now</span>
     </button>
