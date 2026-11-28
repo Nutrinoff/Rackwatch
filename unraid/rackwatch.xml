@@ -1,0 +1,54 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>rackwatch</Name>
+  <Repository>ghcr.io/nutrinoff/rackwatch:latest</Repository>
+  <Registry>https://ghcr.io/nutrinoff/rackwatch</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/Nutrinoff/Rackwatch</Support>
+  <Project>https://github.com/Nutrinoff/Rackwatch</Project>
+  <Overview>Local LAN homelab and Docker monitoring dashboard for EdgeRouter X, HP ProCurve, UniFi Controller, and Pi-hole.</Overview>
+  <Category>Network:Management Tools:</Category>
+  <WebUI>http://[IP]:[PORT:3000]/</WebUI>
+  <TemplateURL/>
+  <Icon/>
+  <ExtraParams/>
+  <PostArgs/>
+  <CPUset/>
+  <DateInstalled/>
+  <DonateText/>
+  <DonateLink/>
+  <Requires/>
+
+  <!-- Web UI Port -->
+  <Config Name="WebUI Port" Target="3000" Default="3000" Mode="tcp" Description="Rackwatch dashboard HTTP port" Type="Port" Display="always" Required="true" Mask="false">3000</Config>
+  <Config Name="PORT" Target="PORT" Default="3000" Mode="" Description="Internal Node.js server port" Type="Variable" Display="advanced" Required="true" Mask="false">3000</Config>
+
+  <!-- EdgeRouter X -->
+  <Config Name="EDGEROUTER_URL" Target="EDGEROUTER_URL" Default="https://192.168.5.1" Mode="" Description="EdgeRouter X base URL" Type="Variable" Display="always" Required="false" Mask="false">https://192.168.5.1</Config>
+  <Config Name="EDGEROUTER_USER" Target="EDGEROUTER_USER" Default="" Mode="" Description="EdgeRouter X username" Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="EDGEROUTER_PASS" Target="EDGEROUTER_PASS" Default="" Mode="" Description="EdgeRouter X password" Type="Variable" Display="always" Required="false" Mask="true"/>
+  <Config Name="EDGEROUTER_WAN_IF" Target="EDGEROUTER_WAN_IF" Default="eth0" Mode="" Description="EdgeRouter X WAN interface name" Type="Variable" Display="advanced" Required="false" Mask="false">eth0</Config>
+
+  <!-- HP ProCurve 1810G-24 (SNMP) -->
+  <Config Name="PROCURVE_HOST" Target="PROCURVE_HOST" Default="192.168.5.2" Mode="" Description="HP ProCurve switch IP/hostname" Type="Variable" Display="always" Required="false" Mask="false">192.168.5.2</Config>
+  <Config Name="PROCURVE_COMMUNITY" Target="PROCURVE_COMMUNITY" Default="public" Mode="" Description="HP ProCurve SNMP community string" Type="Variable" Display="always" Required="false" Mask="true">public</Config>
+  <Config Name="PROCURVE_PORT" Target="PROCURVE_PORT" Default="161" Mode="" Description="HP ProCurve SNMP port" Type="Variable" Display="advanced" Required="false" Mask="false">161</Config>
+  <Config Name="PROCURVE_CACHE_TTL_MS" Target="PROCURVE_CACHE_TTL_MS" Default="5000" Mode="" Description="ProCurve SNMP poll cache TTL in milliseconds" Type="Variable" Display="advanced" Required="false" Mask="false">5000</Config>
+
+  <!-- UniFi Controller & Docker Host -->
+  <Config Name="UNIFI_URL" Target="UNIFI_URL" Default="https://192.168.5.98:8443" Mode="" Description="UniFi Controller base URL" Type="Variable" Display="always" Required="false" Mask="false">https://192.168.5.98:8443</Config>
+  <Config Name="UNIFI_USER" Target="UNIFI_USER" Default="" Mode="" Description="UniFi Controller username" Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="UNIFI_PASS" Target="UNIFI_PASS" Default="" Mode="" Description="UniFi Controller password" Type="Variable" Display="always" Required="false" Mask="true"/>
+  <Config Name="UNIFI_SITE" Target="UNIFI_SITE" Default="default" Mode="" Description="UniFi Controller site name" Type="Variable" Display="advanced" Required="false" Mask="false">default</Config>
+  <Config Name="UNIFI_ALLOW_INSECURE_TLS" Target="UNIFI_ALLOW_INSECURE_TLS" Default="true" Mode="" Description="Allow self-signed TLS certificate on UniFi Controller" Type="Variable" Display="advanced" Required="false" Mask="false">true</Config>
+  <Config Name="UNIFI_CONTAINER" Target="UNIFI_CONTAINER" Default="unifi-network-application" Mode="" Description="UniFi Docker container name for stats/restart" Type="Variable" Display="advanced" Required="false" Mask="false">unifi-network-application</Config>
+  <Config Name="UNIFI_DOCKER_HOST" Target="UNIFI_DOCKER_HOST" Default="root@192.168.5.10" Mode="" Description="SSH target host running the UniFi Docker container" Type="Variable" Display="advanced" Required="false" Mask="false">root@192.168.5.10</Config>
+
+  <!-- Pi-hole v6 -->
+  <Config Name="PIHOLE_API_URL" Target="PIHOLE_API_URL" Default="http://192.168.5.21/api" Mode="" Description="Pi-hole v6 API base URL" Type="Variable" Display="always" Required="false" Mask="false">http://192.168.5.21/api</Config>
+  <Config Name="PIHOLE_PASSWORD" Target="PIHOLE_PASSWORD" Default="" Mode="" Description="Pi-hole v6 app/web password" Type="Variable" Display="always" Required="false" Mask="true"/>
+  <Config Name="PIHOLE_SID" Target="PIHOLE_SID" Default="" Mode="" Description="Optional static Pi-hole session ID (X-FTL-SID)" Type="Variable" Display="advanced" Required="false" Mask="true"/>
+</Container>
