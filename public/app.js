@@ -27,6 +27,22 @@ const state = {
   isSyncing: false,
 };
 
+async function loadAppVersion() {
+  const badge = document.getElementById('app-version-badge');
+  if (!badge) return;
+
+  try {
+    const res = await fetch('./version.json', { cache: 'no-store' });
+    if (!res.ok) return;
+    const info = await res.json();
+    if (info?.version) {
+      badge.textContent = `v${info.version}`;
+    }
+  } catch {
+    // Keep placeholder if version.json is missing or unreachable
+  }
+}
+
 function syncAlerts() {
   renderAlerts(state.alerts, state.filter, (id) => {
     state.dismissedIds.add(id);
@@ -73,38 +89,45 @@ function syncAdapterAlerts(snapshot) {
     }
   }
 
-  const piholeRes = targets.pihole;
-  const diagMessages = piholeRes?.ok && Array.isArray(piholeRes.data?.diagnosisMessages)
-    ? piholeRes.data.diagnosisMessages
-    : [];
+  const activeDeviceAlertIds = new Set();
 
-  const activeDiagIds = new Set();
+  for (const [key, res] of Object.entries(targets)) {
+    if (!res || !res.ok || !res.data) continue;
 
-  for (const msg of diagMessages) {
-    const diagAlertId = `pihole-diag-${msg.id}`;
-    activeDiagIds.add(diagAlertId);
+    const rawMessages = [
+      ...(Array.isArray(res.data.diagnosisMessages) ? res.data.diagnosisMessages : []),
+      ...(Array.isArray(res.data.deviceAlerts) ? res.data.deviceAlerts : []),
+    ];
 
-    if (state.dismissedIds.has(diagAlertId)) continue;
+    for (const msg of rawMessages) {
+      const alertId = `device-${key}-${msg.id}`;
+      activeDeviceAlertIds.add(alertId);
 
-    const entry = {
-      id: diagAlertId,
-      severity: msg.type === 'error' ? 'error' : msg.type === 'info' ? 'info' : 'warning',
-      source: piholeRes.id || 'N-DNS-01',
-      message: msg.message,
-      time: msg.time || fallbackTime,
-    };
+      if (state.dismissedIds.has(alertId)) continue;
 
-    const idx = nextAlerts.findIndex((a) => a.id === diagAlertId);
-    if (idx >= 0) {
-      nextAlerts[idx] = entry;
-    } else {
-      nextAlerts.unshift(entry);
+      const rawSeverity = msg.severity ?? msg.type ?? 'warning';
+      const severity = rawSeverity === 'error' ? 'error' : rawSeverity === 'info' ? 'info' : 'warning';
+
+      const entry = {
+        id: alertId,
+        severity,
+        source: res.id || key,
+        message: msg.message,
+        time: msg.time || fallbackTime,
+      };
+
+      const idx = nextAlerts.findIndex((a) => a.id === alertId);
+      if (idx >= 0) {
+        nextAlerts[idx] = entry;
+      } else {
+        nextAlerts.unshift(entry);
+      }
     }
   }
 
   for (let i = nextAlerts.length - 1; i >= 0; i -= 1) {
     const id = nextAlerts[i].id;
-    if (id.startsWith('pihole-diag-') && !activeDiagIds.has(id)) {
+    if (id.startsWith('device-') && !activeDeviceAlertIds.has(id)) {
       state.dismissedIds.delete(id);
       nextAlerts.splice(i, 1);
     }
@@ -180,6 +203,29 @@ function setLivePolling(enabled, { notify = false } = {}) {
   }
 }
 
+function acknowledgeAllAlerts() {
+  state.alerts.forEach((a) => state.dismissedIds.add(a.id));
+  state.alerts = [];
+  syncAlerts();
+  showToast('All alerts acknowledged.', 'success');
+}
+
+function toggleQuickActionsMenu(forceOpen) {
+  const dropdown = document.getElementById('quick-actions-dropdown');
+  const btn = document.getElementById('quick-actions-btn');
+  if (!dropdown || !btn) return;
+  const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : dropdown.classList.contains('hidden');
+  dropdown.classList.toggle('hidden', !shouldOpen);
+  btn.setAttribute('aria-expanded', String(shouldOpen));
+}
+
+function jumpToErrorPanel() {
+  const section = document.getElementById('error-panel-section');
+  if (section) {
+    section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
 function bindEvents() {
   document.getElementById('live-toggle-btn')?.addEventListener('click', () => {
     setLivePolling(!state.livePolling, { notify: true });
@@ -203,14 +249,9 @@ function bindEvents() {
     });
   });
 
-  document.getElementById('ack-all-btn')?.addEventListener('click', () => {
-    state.alerts.forEach((a) => state.dismissedIds.add(a.id));
-    state.alerts = [];
-    syncAlerts();
-    showToast('All alerts acknowledged.', 'success');
-  });
+  document.getElementById('ack-all-btn')?.addEventListener('click', acknowledgeAllAlerts);
 
-  document.getElementById('pihole-toggle-btn')?.addEventListener('click', togglePiholeBlocking);
+  document.getElementById('pihole-toggle-btn')?.addEventListener('click', () => togglePiholeBlocking());
   document.getElementById('flush-cache-btn')?.addEventListener('click', flushBackendCache);
 
   const unifiRestartBtn = document.getElementById('unifi-restart-btn');
@@ -224,10 +265,39 @@ function bindEvents() {
   });
 
   document.getElementById('watchtower-scan-btn')?.addEventListener('click', triggerWatchtowerScan);
+
+  const quickActionsMenu = document.getElementById('quick-actions-menu');
+  const quickActionsBtn = document.getElementById('quick-actions-btn');
+  quickActionsBtn?.addEventListener('click', () => toggleQuickActionsMenu());
+
+  document.addEventListener('click', (event) => {
+    if (quickActionsMenu && !quickActionsMenu.contains(event.target)) {
+      toggleQuickActionsMenu(false);
+    }
+  });
+
+  const quickActionHandlers = {
+    'pihole-toggle': () => togglePiholeBlocking(),
+    'flush-cache': flushBackendCache,
+    'watchtower-scan': triggerWatchtowerScan,
+    'restart-unifi': () => restartContainer('UniFi Controller', 'unifi-restart-btn'),
+    'sync-now': () => pollOnce({ notify: true }),
+    'ack-alerts': acknowledgeAllAlerts,
+    'jump-errors': jumpToErrorPanel,
+  };
+
+  document.querySelectorAll('[data-quick-action]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const handler = quickActionHandlers[btn.dataset.quickAction];
+      if (handler) handler();
+      toggleQuickActionsMenu(false);
+    });
+  });
 }
 
 // Boot sequence
 refreshIcons();
+loadAppVersion();
 syncAlerts();
 bindEvents();
 setLivePolling(true, { notify: false });

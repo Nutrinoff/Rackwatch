@@ -1,33 +1,31 @@
-export async function fetchAdapterState(targetConfig, fetcher = fetch) {
-  try {
-    const res = await fetcher(targetConfig.endpoint, { cache: 'no-store' });
-    if (!res.ok) {
-      return {
-        id: targetConfig.id,
-        name: targetConfig.name,
-        ok: false,
-        status: 'degraded',
-        error: `HTTP ${res.status}`,
-        data: null,
-      };
-    }
-    const raw = await res.json();
-    return {
-      id: targetConfig.id,
-      name: targetConfig.name,
-      ok: true,
-      status: 'online',
-      error: null,
-      data: raw,
-    };
-  } catch (err) {
-    return {
-      id: targetConfig.id,
-      name: targetConfig.name,
-      ok: false,
-      status: 'offline',
-      error: err instanceof Error ? err.message : 'Network error',
-      data: null,
-    };
-  }
+import { fetchJsonAdapter } from './base.js';
+
+function normalizeUniFiPayload(raw) {
+  const payload = raw && typeof raw === 'object' && 'data' in raw ? raw.data : raw;
+  if (!payload || typeof payload !== 'object') return null;
+
+  const accessPoints = Array.isArray(payload.accessPoints) ? payload.accessPoints : [];
+  const totalClients = accessPoints.reduce(
+    (sum, ap) => sum + (Number(ap?.clients) || 0),
+    0
+  );
+
+  return {
+    ...payload,
+    apCount: payload.apCount ?? accessPoints.length,
+    onlineApCount:
+      payload.onlineApCount ??
+      accessPoints.filter((ap) => ap?.state === 'online').length,
+    clientCount: payload.clientCount ?? totalClients,
+    accessPoints,
+  };
+}
+
+export function fetchAdapterState(targetConfig, fetcher = globalThis.fetch) {
+  return fetchJsonAdapter(targetConfig, {
+    fetcher,
+    defaultEndpoint: '/api/unifi',
+    proxyErrorFallback: 'UniFi unreachable',
+    normalize: normalizeUniFiPayload,
+  });
 }

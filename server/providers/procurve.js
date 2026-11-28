@@ -1,9 +1,8 @@
-const snmp = require('net-snmp');
+const { config } = require('../config');
+const { formatBytes, formatUptime } = require('../utils/format');
 
-const PROCURVE_HOST = process.env.PROCURVE_HOST || '192.168.5.2';
-const PROCURVE_COMMUNITY = process.env.PROCURVE_COMMUNITY || 'public';
-const PROCURVE_PORT = Number(process.env.PROCURVE_PORT || 161);
-const PROCURVE_CACHE_TTL_MS = Number(process.env.PROCURVE_CACHE_TTL_MS || 5000);
+const { host: PROCURVE_HOST, community: PROCURVE_COMMUNITY, port: PROCURVE_PORT, cacheTtlMs: PROCURVE_CACHE_TTL_MS } =
+  config.procurve;
 
 const OID_SYS_DESCR = '1.3.6.1.2.1.1.1.0';
 const OID_SYS_UPTIME = '1.3.6.1.2.1.1.3.0';
@@ -17,33 +16,15 @@ let cachedState = {
   data: null,
 };
 
-function formatBytes(bytes) {
-  const num = Number(bytes);
-  if (!Number.isFinite(num) || num < 0) return '—';
-  if (num < 1024) return `${num} B`;
-  const units = ['KB', 'MB', 'GB', 'TB'];
-  let val = num;
-  let idx = -1;
-  while (val >= 1024 && idx < units.length - 1) {
-    val /= 1024;
-    idx += 1;
+function loadSnmp() {
+  try {
+    return require('net-snmp');
+  } catch {
+    throw new Error('net-snmp package is not installed (run npm install)');
   }
-  return `${val.toFixed(val >= 100 ? 0 : 1)} ${units[idx]}`;
 }
 
-function formatUptime(hundredths) {
-  const ticks = Number(hundredths);
-  if (!Number.isFinite(ticks) || ticks < 0) return undefined;
-  const totalSeconds = Math.floor(ticks / 100);
-  const days = Math.floor(totalSeconds / 86400);
-  const hours = Math.floor((totalSeconds % 86400) / 3600);
-  const mins = Math.floor((totalSeconds % 3600) / 60);
-  if (days > 0) return `${days}d ${hours}h ${mins}m`;
-  if (hours > 0) return `${hours}h ${mins}m`;
-  return `${mins}m`;
-}
-
-function snmpGetOne(session, oid) {
+function snmpGetOne(snmp, session, oid) {
   return new Promise((resolve) => {
     session.get([oid], (err, varbinds) => {
       if (err || !Array.isArray(varbinds) || !varbinds.length) {
@@ -60,8 +41,8 @@ function snmpGetOne(session, oid) {
   });
 }
 
-async function readSinglePort(session, port) {
-  const operRaw = await snmpGetOne(session, `${OID_IF_OPER_STATUS}.${port}`);
+async function readSinglePort(snmp, session, port) {
+  const operRaw = await snmpGetOne(snmp, session, `${OID_IF_OPER_STATUS}.${port}`);
   const operStatus = Number(operRaw);
   const isUp = operStatus === 1;
 
@@ -79,10 +60,10 @@ async function readSinglePort(session, port) {
     };
   }
 
-  const speedBps = Number(await snmpGetOne(session, `${OID_IF_SPEED}.${port}`));
+  const speedBps = Number(await snmpGetOne(snmp, session, `${OID_IF_SPEED}.${port}`));
   const mbps = Number.isFinite(speedBps) && speedBps > 0 ? Math.round(speedBps / 1_000_000) : 1000;
-  const rxBytesNum = Number(await snmpGetOne(session, `${OID_IF_IN_OCTETS}.${port}`));
-  const txBytesNum = Number(await snmpGetOne(session, `${OID_IF_OUT_OCTETS}.${port}`));
+  const rxBytesNum = Number(await snmpGetOne(snmp, session, `${OID_IF_IN_OCTETS}.${port}`));
+  const txBytesNum = Number(await snmpGetOne(snmp, session, `${OID_IF_OUT_OCTETS}.${port}`));
 
   const rxBytes = Number.isFinite(rxBytesNum) && rxBytesNum >= 0 ? rxBytesNum : 0;
   const txBytes = Number.isFinite(txBytesNum) && txBytesNum >= 0 ? txBytesNum : 0;
@@ -100,7 +81,7 @@ async function readSinglePort(session, port) {
   };
 }
 
-async function querySwitchWithVersion(version) {
+async function querySwitchWithVersion(snmp, version) {
   const session = snmp.createSession(PROCURVE_HOST, PROCURVE_COMMUNITY, {
     port: PROCURVE_PORT,
     version,
@@ -109,20 +90,31 @@ async function querySwitchWithVersion(version) {
   });
 
   try {
-    const sysDescrRaw = await snmpGetOne(session, OID_SYS_DESCR);
-    const uptimeRaw = await snmpGetOne(session, OID_SYS_UPTIME);
+    const sysDescrRaw = await snmpGetOne(snmp, session, OID_SYS_DESCR);
+    const uptimeRaw = await snmpGetOne(snmp, session, OID_SYS_UPTIME);
 
     const sysDescr = Buffer.isBuffer(sysDescrRaw)
       ? sysDescrRaw.toString('utf8').trim()
       : (sysDescrRaw ? String(sysDescrRaw).trim() : undefined);
-    const uptime = formatUptime(uptimeRaw);
+    const uptimeTicks = Number(uptimeRaw);
+    const uptime = Number.isFinite(uptimeTicks) && uptimeTicks >= 0
+      ? formatUptime(uptimeTicks / 100, { includeMinutesWithDays: true, emptyFallback: undefined })
+      : undefined;
 
     const ports = [];
     for (let port = 1; port <= 24; port += 1) {
-      ports.push(await readSinglePort(session, port));
+      ports.push(await readSinglePort(snmp, session, port));
     }
 
     const activePorts = ports.filter((p) => p.status !== 'down').length;
+    const deviceAlerts = [];
+    if (activePorts === 0) {
+      deviceAlerts.push({
+        id: 'all-ports-down',
+        severity: 'warning',
+        message: 'All 24 switch ports report link down',
+      });
+    }
 
     return {
       ok: true,
@@ -134,6 +126,7 @@ async function querySwitchWithVersion(version) {
       activePorts,
       totalPorts: 24,
       ports,
+      deviceAlerts,
     };
   } finally {
     session.close();
@@ -146,18 +139,15 @@ async function getProCurveState({ force = false } = {}) {
     return cachedState.data;
   }
 
+  const snmp = loadSnmp();
   let result;
   try {
-    result = await querySwitchWithVersion(snmp.Version2c);
+    result = await querySwitchWithVersion(snmp, snmp.Version2c);
   } catch {
-    result = await querySwitchWithVersion(snmp.Version1);
+    result = await querySwitchWithVersion(snmp, snmp.Version1);
   }
 
-  cachedState = {
-    fetchedAt: now,
-    data: result,
-  };
-
+  cachedState = { fetchedAt: now, data: result };
   return result;
 }
 

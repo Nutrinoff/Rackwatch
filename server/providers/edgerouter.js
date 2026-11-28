@@ -1,14 +1,10 @@
-const https = require('node:https');
+const { config } = require('../config');
+const { httpsRequest, parseCookiePairs } = require('../utils/httpsClient');
 
-const EDGEROUTER_URL = process.env.EDGEROUTER_URL || 'https://192.168.5.1';
-const EDGEROUTER_USER = process.env.EDGEROUTER_USER || '';
-const EDGEROUTER_PASS = process.env.EDGEROUTER_PASS || '';
-const EDGEROUTER_WAN_IF = process.env.EDGEROUTER_WAN_IF || 'eth0';
-const CONFIG_CACHE_TTL_MS = 60_000;
+const { url: EDGEROUTER_URL, user: EDGEROUTER_USER, pass: EDGEROUTER_PASS, wanIf: EDGEROUTER_WAN_IF, configCacheTtlMs } =
+  config.edgerouter;
 
-const insecureAgent = new https.Agent({ rejectUnauthorized: false });
-
-let authState = {
+const authState = {
   cookieHeader: '',
   csrfToken: '',
   loginPromise: null,
@@ -19,84 +15,22 @@ let cachedConfig = {
   data: null,
 };
 
-function parseCookiePairs(setCookieHeader) {
-  const list = Array.isArray(setCookieHeader)
-    ? setCookieHeader
-    : setCookieHeader
-      ? [setCookieHeader]
-      : [];
-
-  const map = new Map();
-  for (const item of list) {
-    const pair = item.split(';')[0]?.trim();
-    if (!pair) continue;
-    const eqIdx = pair.indexOf('=');
-    if (eqIdx > 0) {
-      const name = pair.slice(0, eqIdx).trim();
-      const val = pair.slice(eqIdx + 1).trim();
-      map.set(name, val);
-    }
-  }
-
-  const cookieHeader = Array.from(map.entries())
-    .map(([k, v]) => `${k}=${v}`)
-    .join('; ');
-
-  const csrfToken =
-    map.get('X-CSRF-TOKEN') ||
-    map.get('x-csrf-token') ||
-    map.get('csrf_token') ||
-    '';
-
-  return { cookieHeader, csrfToken, cookies: map };
-}
-
 function edgeRequest(urlPath, { method = 'GET', body = null, cookie = '', csrfToken = '' } = {}) {
-  return new Promise((resolve, reject) => {
-    const targetUrl = new URL(urlPath, EDGEROUTER_URL);
-    const headers = {
-      Accept: 'application/json, text/plain, */*',
-    };
+  const targetUrl = new URL(urlPath, EDGEROUTER_URL).toString();
+  const headers = {
+    Accept: 'application/json, text/plain, */*',
+  };
 
-    if (cookie) {
-      headers.Cookie = cookie;
-    }
-    if (csrfToken) {
-      headers['X-CSRF-TOKEN'] = csrfToken;
-    }
-    if (body) {
-      headers['Content-Type'] = 'application/x-www-form-urlencoded';
-      headers['Content-Length'] = Buffer.byteLength(body);
-    }
+  if (cookie) headers.Cookie = cookie;
+  if (csrfToken) headers['X-CSRF-TOKEN'] = csrfToken;
+  if (body) headers['Content-Type'] = 'application/x-www-form-urlencoded';
 
-    const req = https.request(
-      {
-        hostname: targetUrl.hostname,
-        port: targetUrl.port || 443,
-        path: `${targetUrl.pathname}${targetUrl.search}`,
-        method,
-        headers,
-        agent: insecureAgent,
-        timeout: 5000,
-      },
-      (res) => {
-        const chunks = [];
-        res.on('data', (d) => chunks.push(d));
-        res.on('end', () => {
-          resolve({
-            status: res.statusCode || 0,
-            headers: res.headers,
-            text: Buffer.concat(chunks).toString('utf8'),
-          });
-        });
-      }
-    );
-
-    req.on('timeout', () => req.destroy(new Error('EdgeRouter request timed out')));
-    req.on('error', reject);
-
-    if (body) req.write(body);
-    req.end();
+  return httpsRequest(targetUrl, {
+    method,
+    headers,
+    body,
+    timeoutMs: 5000,
+    defaultPort: 443,
   });
 }
 
@@ -160,23 +94,20 @@ async function authenticatedEdgeJson(urlPath) {
   }
 }
 
-async function fetchEdgeOsJson(dataKey) {
+function fetchEdgeOsJson(dataKey) {
   return authenticatedEdgeJson(`/api/edge/data.json?data=${encodeURIComponent(dataKey)}`);
 }
 
 async function fetchEdgeOsConfigCached() {
   const now = Date.now();
-  if (cachedConfig.data && now - cachedConfig.fetchedAt < CONFIG_CACHE_TTL_MS) {
+  if (cachedConfig.data && now - cachedConfig.fetchedAt < configCacheTtlMs) {
     return cachedConfig.data;
   }
 
   const res = await authenticatedEdgeJson('/api/edge/get.json');
   if (res.ok && res.json && typeof res.json === 'object') {
     const cfgTree = res.json.GET ?? res.json.output ?? res.json;
-    cachedConfig = {
-      fetchedAt: now,
-      data: cfgTree,
-    };
+    cachedConfig = { fetchedAt: now, data: cfgTree };
     return cfgTree;
   }
 
@@ -254,11 +185,7 @@ function extractArpSets(arpRes) {
       if (mac && mac !== '00:00:00:00:00:00') {
         seenMacs.add(mac);
       }
-      const nestedIp =
-        entryObj.ip ||
-        entryObj.ipaddr ||
-        entryObj.address ||
-        '';
+      const nestedIp = entryObj.ip || entryObj.ipaddr || entryObj.address || '';
       if (typeof nestedIp === 'string' && nestedIp.trim() && !nestedIp.includes(':')) {
         seenIps.add(nestedIp.trim());
       }
@@ -399,6 +326,29 @@ async function getEdgeRouterState() {
   const staticLeases = extractStaticLeases(cfgTree, activeLeases, arpSets);
   const hostname = cfgTree?.system?.['host-name'] || sysOut.hostname || undefined;
 
+  const deviceAlerts = [];
+  if (!wanIpv4) {
+    deviceAlerts.push({
+      id: 'wan-no-ip',
+      severity: 'warning',
+      message: `No default WAN IPv4 gateway detected on ${EDGEROUTER_WAN_IF}`,
+    });
+  }
+  if (!routesRes.ok) {
+    deviceAlerts.push({
+      id: 'routes-fetch-warn',
+      severity: 'warning',
+      message: 'Failed to parse EdgeOS routing table',
+    });
+  }
+  if (!leasesRes.ok) {
+    deviceAlerts.push({
+      id: 'leases-fetch-warn',
+      severity: 'warning',
+      message: 'Failed to parse EdgeOS DHCP leases',
+    });
+  }
+
   return {
     ok: true,
     hostname,
@@ -411,6 +361,7 @@ async function getEdgeRouterState() {
     staticLeases,
     routes: routesList,
     dhcpLeases: leasesOut,
+    deviceAlerts,
   };
 }
 

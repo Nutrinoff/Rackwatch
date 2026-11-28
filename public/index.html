@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rackwatch // Homelab Command Center</title>
+    <title>Rackwatch | Homelab Command Center</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter & JetBrains Mono -->
@@ -43,666 +43,308 @@
     <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
     <!-- Top Navigation & API Health Bar -->
-    <header class="sticky top-0 z-30 bg-obsidian/90 backdrop-blur-md border-b border-slateBorder px-4 sm:px-6 py-3">
-        <div class="max-w-[1600px] mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+    <header class="sticky top-0 z-30 bg-obsidian/90 backdrop-blur-md border-b border-slateBorder px-2 sm:px-3 py-2.5">
+        <div class="max-w-[1920px] mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
             <!-- Brand & Title -->
             <div class="flex items-center justify-between">
-                <div class="flex items-center gap-3">
+                <div class="flex items-center gap-2.5">
                     <div
-                        class="w-9 h-9 rounded-lg bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-sky-500/20">
-                        <i data-lucide="server" class="w-5 h-5 text-white"></i>
+                        class="w-8 h-8 rounded-lg bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-sky-500/20">
+                        <i data-lucide="server" class="w-4 h-4 text-white"></i>
                     </div>
                     <div>
                         <div class="flex items-center gap-2">
-                            <h1 class="font-bold text-base sm:text-lg tracking-tight text-white">RACKWATCH // A-DB-01
-                            </h1>
+                            <h1 class="font-bold text-base sm:text-lg tracking-tight text-white">RACKWATCH</h1>
+                            <span class="text-[11px] font-mono text-slate-400">(A-DB-01)</span>
                             <span id="app-version-badge"
-                                class="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-sky-500/10 text-sky-400 border border-sky-500/20">v0.1.0</span>
+                                class="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-sky-500/10 text-sky-400 border border-sky-500/20">—</span>
                         </div>
-                        <p class="text-xs text-slate-400 hidden sm:block">Homelab Telemetry: EdgeOS • HP 1810G-24 •
-                            UniFi • Unraid • Pi-hole • Docker</p>
+                        <p class="text-xs text-slate-400 hidden sm:block">Homelab Command Center</p>
                     </div>
                 </div>
 
                 <!-- Mobile Refresh Button -->
-                <button type="button" data-action="refresh" aria-label="Refresh telemetry"
+                <button type="button" data-action="refresh"
+                    aria-label="Refresh telemetry"
                     class="lg:hidden p-2 rounded-lg bg-slateCard border border-slateBorder text-slate-300 hover:text-white">
                     <i data-lucide="refresh-cw" class="w-4 h-4"></i>
                 </button>
             </div>
 
-            <!-- Live Target Status Pills + Controls -->
-            <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+            <!-- Live API Polling Pills, Quick Actions Menu + Controls -->
+            <div class="flex flex-wrap items-center gap-2">
                 <div
-                    class="flex flex-wrap items-center gap-1.5 bg-slateCard/80 px-2.5 py-1.5 rounded-lg border border-slateBorder text-xs font-mono">
-                    <span class="text-slate-500 mr-1 hidden xl:inline">TARGETS:</span>
+                    class="flex flex-wrap items-center gap-1 bg-slateCard/80 px-2 py-1 rounded-lg border border-slateBorder text-[11px] font-mono">
+                    <span class="text-slate-500 mr-0.5 hidden xl:inline">APIs:</span>
 
                     <span id="pill-edgerouter" data-target="edgerouter"
-                        class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-slate-800/90 text-slate-400 border border-slate-700"
+                        class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"
                         title="EdgeRouter X (N-GW-01)">
-                        <span data-dot class="w-1.5 h-1.5 rounded-full bg-slate-500"></span>EdgeOS
+                        <span data-dot class="w-1.5 h-1.5 rounded-full bg-emerald-400 glow-green"></span>EdgeOS
                     </span>
                     <span id="pill-procurve" data-target="procurve"
-                        class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-slate-800/90 text-slate-400 border border-slate-700"
+                        class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"
                         title="HP ProCurve 1810G-24 (N-SW-01)">
-                        <span data-dot class="w-1.5 h-1.5 rounded-full bg-slate-500"></span>ProCurve
+                        <span data-dot class="w-1.5 h-1.5 rounded-full bg-emerald-400 glow-green"></span>ProCurve
                     </span>
                     <span id="pill-unifi" data-target="unifi"
-                        class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-slate-800/90 text-slate-400 border border-slate-700"
-                        title="UniFi Controller">
-                        <span data-dot class="w-1.5 h-1.5 rounded-full bg-slate-500"></span>UniFi
+                        class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"
+                        title="UniFi Controller (N-WLC-01)">
+                        <span data-dot class="w-1.5 h-1.5 rounded-full bg-emerald-400 glow-green"></span>UniFi
                     </span>
                     <span id="pill-unraid" data-target="unraid"
-                        class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-slate-800/90 text-slate-400 border border-slate-700"
+                        class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"
                         title="Unraid Server (S-ST-01)">
-                        <span data-dot class="w-1.5 h-1.5 rounded-full bg-slate-500"></span>Unraid
+                        <span data-dot class="w-1.5 h-1.5 rounded-full bg-emerald-400 glow-green"></span>Unraid
                     </span>
                     <span id="pill-pihole" data-target="pihole"
-                        class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-slate-800/90 text-slate-400 border border-slate-700"
-                        title="Pi-hole DNS (N-DNS-01)">
-                        <span data-dot class="w-1.5 h-1.5 rounded-full bg-slate-500"></span>Pi-hole
+                        class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"
+                        title="Pi-hole (N-DNS-01)">
+                        <span data-dot class="w-1.5 h-1.5 rounded-full bg-emerald-400 glow-green"></span>Pi-hole
                     </span>
-                    <span id="pill-docker" data-target="docker"
-                        class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-slate-800/90 text-slate-400 border border-slate-700"
-                        title="Docker Stack">
-                        <span data-dot class="w-1.5 h-1.5 rounded-full bg-slate-500"></span>Docker
+                    <span id="pill-heroesvaultBackend" data-target="heroesvaultBackend"
+                        class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-slate-800/90 text-slate-400 border border-slate-700"
+                        title="HeroesVault Backend (A-BE-01)">
+                        <span data-dot class="w-1.5 h-1.5 rounded-full bg-slate-500"></span>Backend
+                    </span>
+                    <span id="pill-jellyfin" data-target="jellyfin"
+                        class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-slate-800/90 text-slate-400 border border-slate-700"
+                        title="Jellyfin (A-JF-01)">
+                        <span data-dot class="w-1.5 h-1.5 rounded-full bg-slate-500"></span>Jellyfin
+                    </span>
+                    <span id="pill-watchtower" data-target="watchtower"
+                        class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-slate-800/90 text-slate-400 border border-slate-700"
+                        title="Watchtower (S-WT-01)">
+                        <span data-dot class="w-1.5 h-1.5 rounded-full bg-slate-500"></span>Watchtower
                     </span>
                 </div>
 
-                <!-- Live Polling Toggle & Manual Refresh -->
+                <!-- Quick Actions Dropdown Menu -->
+                <div class="relative" id="quick-actions-menu">
+                    <button type="button" id="quick-actions-btn"
+                        aria-haspopup="menu" aria-expanded="false"
+                        class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-500/10 hover:bg-sky-500/20 border border-sky-500/30 text-sky-300 text-xs font-medium transition">
+                        <i data-lucide="zap" class="w-3.5 h-3.5 text-sky-400"></i>
+                        <span>Quick Actions</span>
+                        <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-sky-400"></i>
+                    </button>
+
+                    <div id="quick-actions-dropdown" role="menu"
+                        class="hidden absolute right-0 mt-2 w-64 rounded-xl bg-slateCard border border-slateBorder shadow-2xl p-1.5 z-40 text-xs">
+                        <div class="px-2.5 py-1.5 text-[10px] font-mono uppercase tracking-wider text-slate-500">
+                            DNS & Containers
+                        </div>
+                        <button type="button" role="menuitem" data-quick-action="pihole-toggle"
+                            class="w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-slate-200 hover:bg-slateHover transition">
+                            <span class="flex items-center gap-2">
+                                <i data-lucide="shield-ban" class="w-3.5 h-3.5 text-rose-400"></i>
+                                <span id="menu-pihole-label">Pause Pi-hole (5m)</span>
+                            </span>
+                            <span class="font-mono text-[10px] text-slate-400">DNS</span>
+                        </button>
+                        <button type="button" role="menuitem" data-quick-action="flush-cache"
+                            class="w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-slate-200 hover:bg-slateHover transition">
+                            <span class="flex items-center gap-2">
+                                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-violet-400"></i>
+                                <span>Flush Backend Cache</span>
+                            </span>
+                            <span class="font-mono text-[10px] text-slate-400">API</span>
+                        </button>
+                        <button type="button" role="menuitem" data-quick-action="watchtower-scan"
+                            class="w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-slate-200 hover:bg-slateHover transition">
+                            <span class="flex items-center gap-2">
+                                <i data-lucide="radar" class="w-3.5 h-3.5 text-cyan-400"></i>
+                                <span>Scan Container Updates</span>
+                            </span>
+                            <span class="font-mono text-[10px] text-slate-400">WT</span>
+                        </button>
+                        <button type="button" role="menuitem" data-quick-action="restart-unifi"
+                            class="w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-slate-200 hover:bg-slateHover transition">
+                            <span class="flex items-center gap-2">
+                                <i data-lucide="rotate-cw" class="w-3.5 h-3.5 text-blue-400"></i>
+                                <span>Restart UniFi Controller</span>
+                            </span>
+                            <span class="font-mono text-[10px] text-slate-400">SVC</span>
+                        </button>
+
+                        <div class="my-1 border-t border-slateBorder"></div>
+                        <div class="px-2.5 py-1.5 text-[10px] font-mono uppercase tracking-wider text-slate-500">
+                            Telemetry & Alerts
+                        </div>
+                        <button type="button" role="menuitem" data-quick-action="sync-now"
+                            class="w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-slate-200 hover:bg-slateHover transition">
+                            <span class="flex items-center gap-2">
+                                <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-sky-400"></i>
+                                <span>Sync All Endpoints</span>
+                            </span>
+                            <span class="font-mono text-[10px] text-slate-400">POLL</span>
+                        </button>
+                        <button type="button" role="menuitem" data-quick-action="ack-alerts"
+                            class="w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-slate-200 hover:bg-slateHover transition">
+                            <span class="flex items-center gap-2">
+                                <i data-lucide="check-check" class="w-3.5 h-3.5 text-emerald-400"></i>
+                                <span>Acknowledge All Alerts</span>
+                            </span>
+                            <span class="font-mono text-[10px] text-slate-400">ERR</span>
+                        </button>
+                        <button type="button" role="menuitem" data-quick-action="jump-errors"
+                            class="w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-amber-300 hover:bg-slateHover transition">
+                            <span class="flex items-center gap-2">
+                                <i data-lucide="bell-ring" class="w-3.5 h-3.5 text-amber-400"></i>
+                                <span>Inspect Error Feed</span>
+                            </span>
+                            <span class="font-mono text-[10px] text-amber-400">VIEW</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Live Polling Toggle -->
                 <div class="flex items-center gap-2 ml-auto lg:ml-0">
                     <button type="button" id="live-toggle-btn"
-                        class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slateCard border border-slateBorder text-slate-300 text-xs font-medium hover:text-white hover:border-slate-600 transition">
-                        <span id="live-pulse" class="w-2 h-2 rounded-full bg-slate-500"></span>
-                        <span id="live-toggle-text">Standby</span>
-                    </button>
-                    <button type="button" data-action="refresh"
-                        class="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slateCard border border-slateBorder text-slate-300 hover:text-white hover:border-slate-600 text-xs font-medium transition">
-                        <i id="refresh-icon" data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-                        <span>Sync Now</span>
+                        class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-medium hover:bg-emerald-500/20 transition">
+                        <span id="live-pulse" class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                        <span id="live-toggle-text">Live (3s)</span>
                     </button>
                 </div>
             </div>
         </div>
     </header>
 
-    <!-- Main Dashboard Grid -->
-    <main class="flex-1 max-w-[1600px] w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+    <!-- Main Dashboard Grid: Left (Network/Hardware + Error Feed) | Right (Full-Height Docker Stack) -->
+    <main class="flex-1 max-w-[1920px] w-full mx-auto px-2 sm:px-3 py-3">
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-3 items-start">
 
-        <!-- SECTION 1: NETWORKING & HARDWARE LAYER -->
-        <section>
-            <div class="flex items-center justify-between mb-3">
-                <h2 class="text-xs font-mono uppercase tracking-wider text-slate-400 flex items-center gap-2">
-                    <i data-lucide="network" class="w-4 h-4 text-sky-400"></i>
-                    Core Network & Physical Infrastructure
-                </h2>
-                <span id="last-sync-label" class="text-xs font-mono text-slate-500">Last synced: Never</span>
-            </div>
+            <!-- LEFT / MAIN WORKSPACE (9 cols on xl) -->
+            <div class="xl:col-span-9 space-y-4 min-w-0">
 
-            <!-- Top Hardware Grid: EdgeRouter X + HP ProCurve Switch -->
-            <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
-
-                <!-- 1. EdgeRouter X Card -->
-                <div
-                    class="xl:col-span-5 bg-slateCard border border-slateBorder rounded-xl p-5 flex flex-col justify-between shadow-xl space-y-4">
-                    <div class="space-y-4">
-                        <div class="flex items-start justify-between gap-2">
-                            <div class="flex items-center gap-3">
-                                <div class="p-2.5 rounded-lg bg-sky-500/10 border border-sky-500/20 text-sky-400">
-                                    <i data-lucide="router" class="w-5 h-5"></i>
-                                </div>
-                                <div>
-                                    <h3 class="font-semibold text-white text-base">EdgeRouter X (N-GW-01)</h3>
-                                    <p id="erx-subtitle" class="text-xs font-mono text-slate-400">Gateway • Awaiting
-                                        telemetry</p>
-                                </div>
-                            </div>
-                            <span id="erx-status-badge"
-                                class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono font-medium bg-slate-800/90 text-slate-400 border border-slate-700">
-                                <span id="erx-status-dot" class="w-2 h-2 rounded-full bg-slate-500"></span>
-                                <span id="erx-status-text">Unknown</span>
-                            </span>
-                        </div>
-
-                        <!-- Gateway & Lease Summary -->
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div class="bg-obsidian/70 border border-slateBorder/80 rounded-lg p-3">
-                                <div class="text-[11px] text-slate-400">LAN Gateway</div>
-                                <div id="erx-wan-ip"
-                                    class="font-mono text-sm font-semibold text-slate-300 mt-0.5">—</div>
-                                <div id="erx-upstream-gw" class="text-[11px] font-mono text-slate-500 mt-1">WAN GW: — • eth0</div>
-                            </div>
-                            <div class="bg-obsidian/70 border border-slateBorder/80 rounded-lg p-3">
-                                <div class="text-[11px] text-slate-400">DHCP & Router</div>
-                                <div id="erx-lease-summary"
-                                    class="font-mono text-sm font-semibold text-slate-300 mt-0.5">—</div>
-                                <div id="erx-fw-version" class="text-[11px] font-mono text-slate-500 mt-1 truncate">FW: —</div>
-                            </div>
-                        </div>
+                <!-- SECTION 1: NETWORKING & HARDWARE LAYER -->
+                <section>
+                    <div class="flex items-center justify-between mb-2">
+                        <h2 class="text-xs font-mono uppercase tracking-wider text-slate-400 flex items-center gap-2">
+                            <i data-lucide="network" class="w-4 h-4 text-sky-400"></i>
+                            Core Network & Physical Infrastructure
+                        </h2>
+                        <span id="last-sync-label" class="text-xs font-mono text-slate-500">Last synced: Just now</span>
                     </div>
 
-                    <!-- DHCP Leases Tabs: Active & Static -->
-                    <div class="bg-obsidian/70 border border-slateBorder rounded-lg p-3">
-                        <div class="flex items-center justify-between gap-2 mb-2.5">
-                            <div class="inline-flex rounded-lg bg-slate-900 p-0.5 border border-slateBorder text-[11px] font-mono">
-                                <button type="button" id="erx-tab-active" data-erx-tab="active"
-                                    class="px-2.5 py-1 rounded-md bg-slate-800 text-white transition">
-                                    Active (<span id="erx-active-count">0</span>)
-                                </button>
-                                <button type="button" id="erx-tab-static" data-erx-tab="static"
-                                    class="px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition">
-                                    Static (<span id="erx-static-count">0</span>)
-                                </button>
-                            </div>
-                            <span id="erx-lease-legend" class="text-[10px] font-mono text-slate-500">Dynamic DHCP</span>
-                        </div>
+                    <!-- Top Hardware Grid: EdgeRouter X + HP ProCurve Switch -->
+                    <div class="grid grid-cols-1 xl:grid-cols-12 gap-3">
 
-                        <div id="erx-leases-list" class="space-y-1.5 max-h-48 overflow-y-auto pr-1 text-xs font-mono">
-                            <div class="text-center py-3 text-slate-500">Awaiting DHCP leases...</div>
-                        </div>
-                    </div>
-                </div>
+                        <!-- 1. EdgeRouter X Card -->
+                        <!-- partial:cards/edgerouter.html -->
 
-                <!-- 2. HP ProCurve 1810G-24 Interactive Switch Map -->
-                <div
-                    class="xl:col-span-7 bg-slateCard border border-slateBorder rounded-xl p-5 flex flex-col justify-between shadow-xl">
-                    <div>
-                        <div class="flex flex-wrap items-start justify-between gap-2 mb-4">
-                            <div class="flex items-center gap-3">
-                                <div
-                                    class="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400">
-                                    <i data-lucide="git-commit-horizontal" class="w-5 h-5"></i>
-                                </div>
-                                <div>
-                                    <h3 class="font-semibold text-white text-base">HP ProCurve 1810G-24 (N-SW-01)</h3>
-                                    <p id="switch-subtitle" class="text-xs font-mono text-slate-400">L2 Managed Switch •
-                                        Awaiting telemetry</p>
-                                </div>
-                            </div>
-                            <div
-                                class="flex items-center gap-3 text-xs font-mono bg-obsidian/70 px-3 py-1.5 rounded-lg border border-slateBorder">
-                                <span class="flex items-center gap-1.5 text-emerald-400"><span
-                                        class="w-2.5 h-2.5 rounded-sm bg-emerald-500"></span>1 Gbps</span>
-                                <span class="flex items-center gap-1.5 text-amber-400"><span
-                                        class="w-2.5 h-2.5 rounded-sm bg-amber-500"></span>100 Mbps</span>
-                                <span class="flex items-center gap-1.5 text-slate-500"><span
-                                        class="w-2.5 h-2.5 rounded-sm bg-slate-800 border border-slate-700"></span>Down</span>
-                            </div>
-                        </div>
-
-                        <!-- Switch Chassis Visual Faceplate -->
-                        <div class="bg-[#070a11] border-2 border-slate-700/80 rounded-xl p-3 sm:p-4 shadow-inner">
-                            <div
-                                class="flex items-center justify-between text-[10px] font-mono text-slate-500 mb-2 px-1">
-                                <span>HP PROCURVE 1810G-24 (1,3,5...23 TOP / 2,4,6...24 BOTTOM)</span>
-                                <span id="switch-summary-meta">ACTIVE PORTS: <strong class="text-slate-400">— /
-                                        24</strong></span>
-                            </div>
-
-                            <!-- Staggered 2-Row RJ45 Port Matrix: Top row 1,3,5...23; Bottom row 2,4,6...24 -->
-                            <div id="switch-matrix" class="grid grid-cols-4 sm:grid-rows-2 sm:grid-flow-col sm:grid-cols-12 gap-2">
-                                <div class="col-span-full py-6 text-center text-xs font-mono text-slate-500">
-                                    No switch port data loaded yet.
-                                </div>
-                            </div>
-                        </div>
+                        <!-- 2. HP ProCurve 1810G-24 Interactive Switch Map -->
+                        <!-- partial:cards/procurve.html -->
                     </div>
 
-                    <!-- Interactive Port Inspector Bar -->
-                    <div id="port-inspector"
-                        class="mt-4 bg-obsidian/80 border border-slateBorder rounded-lg p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                        <div class="flex items-center gap-3">
-                            <span id="insp-badge"
-                                class="px-2 py-0.5 rounded font-mono text-xs font-bold bg-slate-800 text-slate-400 border border-slate-700">PORT
-                                —</span>
+                    <!-- Second Hardware Row: UniFi + Unraid Server -->
+                    <div class="grid grid-cols-1 xl:grid-cols-12 gap-3 mt-3">
+
+                        <!-- 3. Ubiquiti UniFi Card -->
+                        <!-- partial:cards/unifi.html -->
+
+                        <!-- 4. Unraid Storage & Docker Host Server -->
+                        <!-- partial:cards/unraid.html -->
+                    </div>
+                </section>
+
+                <!-- SECTION 2: CONSOLIDATED ERROR & ALERT OVERVIEW -->
+                <section id="error-panel-section" class="bg-slateCard border border-slateBorder rounded-xl p-3.5 shadow-xl">
+                    <div
+                        class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-3 border-b border-slateBorder">
+                        <div class="flex items-center gap-2.5">
+                            <div class="p-2 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-400">
+                                <i data-lucide="bell-ring" class="w-4 h-4"></i>
+                            </div>
                             <div>
-                                <div id="insp-device" class="text-sm font-semibold text-slate-300">No port selected
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h2 class="font-semibold text-white text-sm sm:text-base">Consolidated API Error & Event Feed</h2>
+                                    <span id="alert-count-badge"
+                                        class="px-2 py-0.5 rounded-full text-xs font-mono bg-amber-500/15 text-amber-300 border border-amber-500/30">0
+                                        Active</span>
+                                    <span id="alert-error-count"
+                                        class="px-2 py-0.5 rounded-full text-[11px] font-mono bg-rose-500/15 text-rose-400 border border-rose-500/30">0
+                                        Error</span>
+                                    <span id="alert-warning-count"
+                                        class="px-2 py-0.5 rounded-full text-[11px] font-mono bg-amber-500/15 text-amber-400 border border-amber-500/30">0
+                                        Warn</span>
                                 </div>
-                                <div id="insp-meta" class="text-xs font-mono text-slate-500">Hover or click a port once
-                                    switch telemetry loads</div>
+                                <p class="text-xs text-slate-400">SNMP traps, syslog warnings, Docker health events, and API exceptions</p>
                             </div>
                         </div>
-                        <div class="text-xs font-mono text-slate-400 sm:text-right">
-                            <div>RX: <span id="insp-rx" class="text-slate-300">—</span></div>
-                            <div>TX: <span id="insp-tx" class="text-slate-300">—</span></div>
+
+                        <!-- Severity Filter Tabs + Acknowledge Button -->
+                        <div class="flex flex-wrap items-center gap-2">
+                            <div class="inline-flex rounded-lg bg-obsidian p-0.5 border border-slateBorder text-xs font-medium">
+                                <button type="button" data-filter="all"
+                                    class="alert-filter-btn px-2.5 py-1 rounded-md bg-slate-800 text-white transition">All</button>
+                                <button type="button" data-filter="error"
+                                    class="alert-filter-btn px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition">Errors</button>
+                                <button type="button" data-filter="warning"
+                                    class="alert-filter-btn px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition">Warnings</button>
+                                <button type="button" data-filter="info"
+                                    class="alert-filter-btn px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition">Info</button>
+                            </div>
+                            <button type="button" id="ack-all-btn"
+                                class="px-2.5 py-1.5 rounded-lg bg-obsidian hover:bg-slate-800 border border-slateBorder text-slate-300 hover:text-white text-xs font-medium flex items-center gap-1.5 transition">
+                                <i data-lucide="check-check" class="w-3.5 h-3.5 text-emerald-400"></i>
+                                <span>Acknowledge All</span>
+                            </button>
                         </div>
                     </div>
-                </div>
+
+                    <!-- Alert List Container -->
+                    <div id="alerts-feed" class="mt-3 space-y-2 max-h-56 overflow-y-auto pr-1">
+                        <div
+                            class="text-center py-6 text-slate-500 font-mono text-xs border border-dashed border-slateBorder rounded-lg">
+                            No active alerts.
+                        </div>
+                    </div>
+                </section>
+
             </div>
 
-            <!-- Second Hardware Row: UniFi Controller + Unraid Server -->
-            <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 mt-5">
-
-                <!-- 3. Ubiquiti UniFi Card -->
-                <div
-                    class="xl:col-span-5 bg-slateCard border border-slateBorder rounded-xl p-5 flex flex-col justify-between shadow-xl">
-                    <div>
-                        <div class="flex items-start justify-between gap-2 mb-4">
-                            <div class="flex items-center gap-3">
-                                <div class="p-2.5 rounded-lg bg-blue-500/10 border border-blue-500/20 text-blue-400">
-                                    <i data-lucide="wifi" class="w-5 h-5"></i>
-                                </div>
-                                <div>
-                                    <h3 class="font-semibold text-white text-base">UniFi Network</h3>
-                                    <p id="unifi-subtitle" class="text-xs font-mono text-slate-400">Wireless & Clients •
-                                        Awaiting telemetry</p>
-                                </div>
-                            </div>
-                            <span id="unifi-status-badge"
-                                class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono font-medium bg-slate-800/90 text-slate-400 border border-slate-700">
-                                <span id="unifi-status-dot" class="w-2 h-2 rounded-full bg-slate-500"></span>
-                                <span id="unifi-status-text">Unknown</span>
-                            </span>
-                        </div>
-
-                        <div class="grid grid-cols-2 gap-3 mb-4">
-                            <div class="bg-obsidian/70 border border-slateBorder rounded-lg p-3">
-                                <div class="flex items-center justify-between mb-1">
-                                    <span class="text-xs font-semibold text-sky-400">5 GHz Band</span>
-                                    <span id="unifi-5g-ch" class="text-[11px] font-mono text-slate-400">—</span>
-                                </div>
-                                <div id="unifi-5g-clients" class="text-lg font-mono font-bold text-slate-300">—</div>
-                                <div class="text-[11px] text-slate-400 mt-1">Utilization: <span id="unifi-5g-util"
-                                        class="text-slate-300 font-mono">—</span></div>
-                            </div>
-                            <div class="bg-obsidian/70 border border-slateBorder rounded-lg p-3">
-                                <div class="flex items-center justify-between mb-1">
-                                    <span class="text-xs font-semibold text-indigo-400">2.4 GHz Band</span>
-                                    <span id="unifi-24g-ch" class="text-[11px] font-mono text-slate-400">—</span>
-                                </div>
-                                <div id="unifi-24g-clients" class="text-lg font-mono font-bold text-slate-300">—</div>
-                                <div class="text-[11px] text-slate-400 mt-1">Utilization: <span id="unifi-24g-util"
-                                        class="text-slate-300 font-mono">—</span></div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div>
-                        <div class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">Active Wireless
-                            Clients</div>
-                        <div id="unifi-clients-list" class="space-y-2 text-xs">
-                            <div
-                                class="bg-obsidian/60 border border-slateBorder/70 rounded-lg px-3 py-3 text-center font-mono text-slate-500">
-                                No wireless client telemetry yet.
-                            </div>
-                        </div>
-                    </div>
+            <!-- RIGHT RAIL: DOCKER CONTAINERS STACKED TOP-TO-BOTTOM (3 cols on xl) -->
+            <aside class="xl:col-span-3 min-w-0">
+                <div class="flex items-center justify-between mb-2">
+                    <h2 class="text-xs font-mono uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                        <i data-lucide="boxes" class="w-4 h-4 text-sky-400"></i>
+                        Docker (<span id="docker-running-count">—</span>)
+                    </h2>
+                    <span id="docker-network-label" class="text-[11px] font-mono text-slate-500 truncate">Bridge / br0</span>
                 </div>
 
-                <!-- 4. Unraid Storage & Docker Host Server -->
-                <div
-                    class="xl:col-span-7 bg-slateCard border border-slateBorder rounded-xl p-5 flex flex-col justify-between shadow-xl">
-                    <div>
-                        <div class="flex flex-wrap items-start justify-between gap-2 mb-4">
-                            <div class="flex items-center gap-3">
-                                <div
-                                    class="p-2.5 rounded-lg bg-orange-500/10 border border-orange-500/20 text-orange-400">
-                                    <i data-lucide="hard-drive" class="w-5 h-5"></i>
-                                </div>
-                                <div>
-                                    <h3 class="font-semibold text-white text-base">Unraid Server (S-ST-01)</h3>
-                                    <p id="unraid-subtitle" class="text-xs font-mono text-slate-400">Unraid OS 6.12.10 •
-                                        Awaiting telemetry</p>
-                                </div>
-                            </div>
-                            <span id="unraid-status-badge"
-                                class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono font-medium bg-slate-800/90 text-slate-400 border border-slate-700">
-                                <span id="unraid-status-dot" class="w-2 h-2 rounded-full bg-slate-500"></span>
-                                <span id="unraid-status-text">Unknown</span>
-                            </span>
-                        </div>
+                <div class="flex flex-col gap-2.5">
 
-                        <!-- Array Capacity Bar -->
-                        <div class="bg-obsidian/70 border border-slateBorder rounded-lg p-3.5 mb-4">
-                            <div class="flex flex-wrap justify-between items-center text-xs mb-1.5">
-                                <span class="font-medium text-slate-300">Main Array Capacity</span>
-                                <span id="unraid-array-summary" class="font-mono text-slate-300">— / —</span>
-                            </div>
-                            <div
-                                class="w-full h-3 bg-slate-900 rounded-full overflow-hidden border border-slateBorder p-0.5">
-                                <div id="unraid-array-bar"
-                                    class="h-full bg-gradient-to-r from-orange-500 to-amber-400 rounded-full transition-all duration-500"
-                                    style="width: 0%"></div>
-                            </div>
-                            <div class="flex justify-between text-[11px] font-mono text-slate-500 mt-1.5">
-                                <span id="unraid-array-free">Free: —</span>
-                                <span id="unraid-cache-summary">Cache Pool: —</span>
-                            </div>
-                        </div>
+                    <!-- Docker 1: Pi-hole -->
+                    <!-- partial:cards/pihole.html -->
 
-                        <!-- CPU, RAM, and Drive Summary Grid -->
-                        <div id="unraid-metrics-grid" class="grid grid-cols-2 sm:grid-cols-6 gap-2.5">
-                            <div class="bg-obsidian/70 border border-slateBorder rounded-lg p-2.5">
-                                <div class="text-[11px] text-slate-400">CPU Load</div>
-                                <div id="unraid-cpu" class="font-mono text-base font-bold text-slate-300 mt-0.5">—</div>
-                                <div id="unraid-cpu-temp" class="text-[10px] font-mono text-slate-500">—</div>
-                            </div>
-                            <div class="bg-obsidian/70 border border-slateBorder rounded-lg p-2.5">
-                                <div class="text-[11px] text-slate-400">RAM Used</div>
-                                <div id="unraid-ram" class="font-mono text-base font-bold text-slate-300 mt-0.5">—</div>
-                                <div id="unraid-ram-pct" class="text-[10px] font-mono text-slate-500">—</div>
-                            </div>
-                            <div class="bg-obsidian/70 border border-slateBorder rounded-lg p-2.5">
-                                <div class="text-[11px] text-slate-400">Parity</div>
-                                <div id="unraid-parity-temp"
-                                    class="font-mono text-base font-bold text-slate-300 mt-0.5">—</div>
-                                <div id="unraid-parity-state" class="text-[10px] font-mono text-slate-500">—</div>
-                            </div>
-                            <div class="bg-obsidian/70 border border-slateBorder rounded-lg p-2.5">
-                                <div class="text-[11px] text-slate-400">Disk 1</div>
-                                <div id="unraid-disk1-temp" class="font-mono text-base font-bold text-slate-300 mt-0.5">
-                                    —</div>
-                                <div id="unraid-disk1-state" class="text-[10px] font-mono text-slate-500">—</div>
-                            </div>
-                            <div class="bg-obsidian/70 border border-slateBorder rounded-lg p-2.5">
-                                <div class="text-[11px] text-slate-400">Disk 2</div>
-                                <div id="unraid-disk2-temp" class="font-mono text-base font-bold text-slate-300 mt-0.5">
-                                    —</div>
-                                <div id="unraid-disk2-state" class="text-[10px] font-mono text-slate-500">—</div>
-                            </div>
-                            <div class="bg-obsidian/70 border border-slateBorder rounded-lg p-2.5">
-                                <div class="text-[11px] text-slate-400">NVMe Cache</div>
-                                <div id="unraid-cache-temp" class="font-mono text-base font-bold text-slate-300 mt-0.5">
-                                    —</div>
-                                <div id="unraid-cache-state" class="text-[10px] font-mono text-slate-500">—</div>
-                            </div>
-                        </div>
-                    </div>
+                    <!-- Docker 2: UniFi Controller -->
+                    <!-- partial:cards/unifi-controller.html -->
+
+                    <!-- Docker 3: Webpage / HeroesVault Backend -->
+                    <!-- partial:cards/heroesvault-backend.html -->
+
+                    <!-- Docker 4: Watchtower -->
+                    <!-- partial:cards/watchtower.html -->
+
                 </div>
-            </div>
-        </section>
+            </aside>
 
-        <!-- SECTION 2: DOCKER CONTAINERS -->
-        <section>
-            <div class="flex items-center justify-between mb-3">
-                <h2 class="text-xs font-mono uppercase tracking-wider text-slate-400 flex items-center gap-2">
-                    <i data-lucide="boxes" class="w-4 h-4 text-sky-400"></i>
-                    Docker Services (<span id="docker-running-count">—</span>)
-                </h2>
-                <span id="docker-network-label" class="text-xs font-mono text-slate-500">Awaiting container
-                    telemetry</span>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
-
-                <!-- Docker 1: Pi-hole -->
-                <div
-                    class="bg-slateCard border border-slateBorder rounded-xl p-5 flex flex-col justify-between shadow-lg hover:border-slate-700 transition">
-                    <div>
-                        <div class="flex items-start justify-between mb-3">
-                            <div class="flex items-center gap-2.5">
-                                <div
-                                    class="w-9 h-9 rounded-lg bg-rose-500/10 border border-rose-500/20 flex items-center justify-center text-rose-400">
-                                    <i data-lucide="shield-ban" class="w-5 h-5"></i>
-                                </div>
-                                <div>
-                                    <h3 class="font-semibold text-white text-sm">Pi-hole DNS (N-DNS-01)</h3>
-                                    <p id="pihole-meta" class="text-[11px] font-mono text-slate-400">192.168.5.21 • API
-                                        v6.0</p>
-                                </div>
-                            </div>
-                            <span id="pihole-status-badge"
-                                class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-mono bg-slate-800/90 text-slate-400 border border-slate-700">
-                                <span id="pihole-dot" class="w-1.5 h-1.5 rounded-full bg-slate-500"></span>
-                                <span id="pihole-status-text">Unknown</span>
-                            </span>
-                        </div>
-
-                        <div class="grid grid-cols-2 gap-2.5 my-3">
-                            <div class="bg-obsidian/70 border border-slateBorder rounded-lg p-2.5">
-                                <div class="text-[11px] text-slate-400">Queries (24h)</div>
-                                <div id="pihole-queries" class="font-mono text-sm font-bold text-slate-300 mt-0.5">—
-                                </div>
-                            </div>
-                            <div class="bg-obsidian/70 border border-slateBorder rounded-lg p-2.5">
-                                <div class="text-[11px] text-slate-400">Blocked</div>
-                                <div id="pihole-blocked-pct" class="font-mono text-sm font-bold text-slate-300 mt-0.5">—
-                                </div>
-                            </div>
-                        </div>
-                        <div class="text-[11px] font-mono text-slate-400 mb-4 flex justify-between">
-                            <span>Gravity List:</span>
-                            <span id="pihole-gravity" class="text-slate-300">—</span>
-                        </div>
-                    </div>
-
-                    <button type="button" id="pihole-toggle-btn"
-                        class="w-full py-2 px-3 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-medium flex items-center justify-center gap-2 transition">
-                        <i data-lucide="pause-circle" class="w-3.5 h-3.5"></i>
-                        <span id="pihole-btn-label">Toggle Blocking (5m)</span>
-                    </button>
-                </div>
-
-                <!-- Docker 2: UniFi Controller -->
-                <div
-                    class="bg-slateCard border border-slateBorder rounded-xl p-5 flex flex-col justify-between shadow-lg hover:border-slate-700 transition">
-                    <div>
-                        <div class="flex items-start justify-between mb-3">
-                            <div class="flex items-center gap-2.5">
-                                <div
-                                    class="w-9 h-9 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
-                                    <i data-lucide="radio" class="w-5 h-5"></i>
-                                </div>
-                                <div>
-                                    <h3 class="font-semibold text-white text-sm">UniFi Controller</h3>
-                                    <p id="unifi-container-meta" class="text-[11px] font-mono text-slate-400">
-                                        unifi-network-application</p>
-                                </div>
-                            </div>
-                            <span id="unifi-container-badge"
-                                class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-mono bg-slate-800/90 text-slate-400 border border-slate-700">
-                                <span id="unifi-container-dot" class="w-1.5 h-1.5 rounded-full bg-slate-500"></span>
-                                <span id="unifi-container-text">Unknown</span>
-                            </span>
-                        </div>
-
-                        <div class="grid grid-cols-2 gap-2.5 my-3">
-                            <div class="bg-obsidian/70 border border-slateBorder rounded-lg p-2.5">
-                                <div class="text-[11px] text-slate-400">Adopted APs</div>
-                                <div id="unifi-aps" class="font-mono text-sm font-bold text-slate-300 mt-0.5">—</div>
-                            </div>
-                            <div class="bg-obsidian/70 border border-slateBorder rounded-lg p-2.5">
-                                <div class="text-[11px] text-slate-400">Memory RSS</div>
-                                <div id="unifi-mem" class="font-mono text-sm font-bold text-slate-300 mt-0.5">—</div>
-                            </div>
-                        </div>
-                        <div class="text-[11px] font-mono text-slate-400 mb-4 flex justify-between">
-                            <span>Controller State:</span>
-                            <span id="unifi-inform" class="text-slate-300">—</span>
-                        </div>
-                    </div>
-
-                    <button type="button" id="unifi-restart-btn" data-container="UniFi Controller"
-                        class="w-full py-2 px-3 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-medium flex items-center justify-center gap-2 transition">
-                        <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i>
-                        <span>Restart Container</span>
-                    </button>
-                </div>
-
-                <!-- Docker 3: HeroesVault Backend -->
-                <div
-                    class="bg-slateCard border border-slateBorder rounded-xl p-5 flex flex-col justify-between shadow-lg hover:border-slate-700 transition">
-                    <div>
-                        <div class="flex items-start justify-between mb-3">
-                            <div class="flex items-center gap-2.5">
-                                <div
-                                    class="w-9 h-9 rounded-lg bg-violet-500/10 border border-violet-500/20 flex items-center justify-center text-violet-400">
-                                    <i data-lucide="terminal" class="w-5 h-5"></i>
-                                </div>
-                                <div>
-                                    <h3 class="font-semibold text-white text-sm">HeroesVault Backend</h3>
-                                    <p id="backend-meta" class="text-[11px] font-mono text-slate-400">A-BE-01 • Custom
-                                        API</p>
-                                </div>
-                            </div>
-                            <span id="backend-status-badge"
-                                class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-mono bg-slate-800/90 text-slate-400 border border-slate-700">
-                                <span id="backend-status-dot" class="w-1.5 h-1.5 rounded-full bg-slate-500"></span>
-                                <span id="backend-status-text">Unknown</span>
-                            </span>
-                        </div>
-
-                        <div class="grid grid-cols-2 gap-2.5 my-3">
-                            <div class="bg-obsidian/70 border border-slateBorder rounded-lg p-2.5">
-                                <div class="text-[11px] text-slate-400">Requests / min</div>
-                                <div id="backend-rpm" class="font-mono text-sm font-bold text-slate-300 mt-0.5">—</div>
-                            </div>
-                            <div class="bg-obsidian/70 border border-slateBorder rounded-lg p-2.5">
-                                <div class="text-[11px] text-slate-400">Memory RSS</div>
-                                <div id="backend-mem" class="font-mono text-sm font-bold text-slate-300 mt-0.5">—</div>
-                            </div>
-                        </div>
-                        <div class="text-[11px] font-mono text-slate-400 mb-4 flex justify-between">
-                            <span>Avg Latency:</span>
-                            <span id="backend-latency" class="text-slate-300">—</span>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-2">
-                        <button type="button" id="flush-cache-btn"
-                            class="py-2 px-2.5 rounded-lg bg-violet-500/10 hover:bg-violet-500/20 border border-violet-500/30 text-violet-300 text-xs font-medium flex items-center justify-center gap-1.5 transition">
-                            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-                            <span>Flush Cache</span>
-                        </button>
-                        <button type="button" id="backend-restart-btn" data-container="HeroesVault Backend"
-                            class="py-2 px-2.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-medium flex items-center justify-center gap-1.5 transition">
-                            <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i>
-                            <span>Restart</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Docker 4: Watchtower -->
-                <div
-                    class="bg-slateCard border border-slateBorder rounded-xl p-5 flex flex-col justify-between shadow-lg hover:border-slate-700 transition">
-                    <div>
-                        <div class="flex items-start justify-between mb-3">
-                            <div class="flex items-center gap-2.5">
-                                <div
-                                    class="w-9 h-9 rounded-lg bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400">
-                                    <i data-lucide="eye" class="w-5 h-5"></i>
-                                </div>
-                                <div>
-                                    <h3 class="font-semibold text-white text-sm">Watchtower (S-WT-01)</h3>
-                                    <p id="watchtower-meta" class="text-[11px] font-mono text-slate-400">Container
-                                        Updater</p>
-                                </div>
-                            </div>
-                            <span id="watchtower-status-badge"
-                                class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-mono bg-slate-800/90 text-slate-400 border border-slate-700">
-                                <span id="watchtower-status-dot" class="w-1.5 h-1.5 rounded-full bg-slate-500"></span>
-                                <span id="watchtower-status-text">Unknown</span>
-                            </span>
-                        </div>
-
-                        <div class="grid grid-cols-2 gap-2.5 my-3">
-                            <div class="bg-obsidian/70 border border-slateBorder rounded-lg p-2.5">
-                                <div class="text-[11px] text-slate-400">Monitored</div>
-                                <div id="watchtower-monitored"
-                                    class="font-mono text-sm font-bold text-slate-300 mt-0.5">—</div>
-                            </div>
-                            <div class="bg-obsidian/70 border border-slateBorder rounded-lg p-2.5">
-                                <div class="text-[11px] text-slate-400">Schedule</div>
-                                <div id="watchtower-schedule" class="font-mono text-sm font-bold text-slate-300 mt-0.5">
-                                    —</div>
-                            </div>
-                        </div>
-                        <div class="text-[11px] font-mono text-slate-400 mb-4 flex justify-between">
-                            <span>Last Scan:</span>
-                            <span id="watchtower-last-scan" class="text-slate-300">—</span>
-                        </div>
-                    </div>
-
-                    <button type="button" id="watchtower-scan-btn"
-                        class="w-full py-2 px-3 rounded-lg bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 text-cyan-300 text-xs font-medium flex items-center justify-center gap-2 transition">
-                        <i id="watchtower-icon" data-lucide="radar" class="w-3.5 h-3.5"></i>
-                        <span id="watchtower-btn-text">Trigger Scan Now</span>
-                    </button>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- SECTION 3: CONSOLIDATED ERROR & ALERT OVERVIEW -->
-        <section class="bg-slateCard border border-slateBorder rounded-xl p-5 shadow-xl">
-            <div
-                class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slateBorder">
-                <div class="flex items-center gap-3">
-                    <div class="p-2 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-400">
-                        <i data-lucide="bell-ring" class="w-5 h-5"></i>
-                    </div>
-                    <div>
-                        <div class="flex items-center gap-2">
-                            <h2 class="font-semibold text-white text-base">Consolidated API Error & Event Feed</h2>
-                            <span id="alert-count-badge"
-                                class="px-2 py-0.5 rounded-full text-xs font-mono bg-slate-800 text-slate-300 border border-slate-700">0
-                                Active</span>
-                        </div>
-                        <p class="text-xs text-slate-400">Live errors, warnings, and events reported by adapters and
-                            endpoints</p>
-                    </div>
-                </div>
-
-                <!-- Severity Filter Tabs + Acknowledge Button -->
-                <div class="flex flex-wrap items-center gap-2">
-                    <div class="inline-flex rounded-lg bg-obsidian p-1 border border-slateBorder text-xs font-medium">
-                        <button type="button" data-filter="all"
-                            class="alert-filter-btn px-2.5 py-1 rounded-md bg-slate-800 text-white transition">All</button>
-                        <button type="button" data-filter="error"
-                            class="alert-filter-btn px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition">Errors</button>
-                        <button type="button" data-filter="warning"
-                            class="alert-filter-btn px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition">Warnings</button>
-                        <button type="button" data-filter="info"
-                            class="alert-filter-btn px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition">Info</button>
-                    </div>
-                    <button type="button" id="ack-all-btn"
-                        class="px-3 py-1.5 rounded-lg bg-obsidian hover:bg-slate-800 border border-slateBorder text-slate-300 hover:text-white text-xs font-medium flex items-center gap-1.5 transition">
-                        <i data-lucide="check-check" class="w-3.5 h-3.5 text-emerald-400"></i>
-                        <span>Acknowledge All</span>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Alert List Container -->
-            <div id="alerts-feed" class="mt-4 space-y-2.5 max-h-72 overflow-y-auto pr-1">
-                <div
-                    class="text-center py-8 text-slate-500 font-mono text-xs border border-dashed border-slateBorder rounded-lg">
-                    No active alerts.
-                </div>
-            </div>
-        </section>
-
+        </div>
     </main>
 
     <!-- Footer -->
-    <footer class="border-t border-slateBorder bg-obsidian/80 py-4 px-6 text-xs text-slate-500">
-        <div class="max-w-[1600px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 font-mono">
-            <div>RACKWATCH • Homelab Telemetry Dashboard</div>
-            <div>Poll Interval: <span id="footer-poll-interval" class="text-slate-300">—</span> • Runtime: <span
-                    id="footer-runtime-state" class="text-slate-400">Standby</span></div>
+    <footer class="border-t border-slateBorder bg-obsidian/80 py-3 px-2 sm:px-3 text-xs text-slate-500">
+        <div class="max-w-[1920px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 font-mono">
+            <div>RACKWATCH (A-DB-01) • Homelab Command Center</div>
+            <div>Poll Interval: <span id="footer-poll-interval" class="text-slate-300">3000ms</span> • Runtime: <span
+                    id="footer-runtime-state" class="text-emerald-400">Connected</span></div>
         </div>
     </footer>
 
     <!-- Entry point -->
     <script type="module" src="./app.js"></script>
-
-    <!-- Active core modules (imported via app.js / telemetry.js) -->
-    <script type="module" src="./js/config.js"></script>
-    <script type="module" src="./js/telemetry.js"></script>
-    <script type="module" src="./js/ui.js"></script>
-    <script type="module" src="./js/actions.js"></script>
-
-    <!-- Active adapters -->
-    <script type="module" src="./js/adapters/pihole.js"></script>
-    <script type="module" src="./js/adapters/edgerouter.js"></script>
-    <script type="module" src="./js/adapters/procurve.js"></script>
-
-    <!-- Inactive adapters (uncomment when wired up) -->
-    <!-- <script type="module" src="./js/adapters/unraid.js"></script> -->
-    <!-- <script type="module" src="./js/adapters/unifi.js"></script> -->
-    <!-- <script type="module" src="./js/adapters/watchtower.js"></script> -->
-    <!-- <script type="module" src="./js/adapters/heroesvault-backend.js"></script> -->
-    <!-- <script type="module" src="./js/adapters/jellyfin.js"></script> -->
 
 </body>
 

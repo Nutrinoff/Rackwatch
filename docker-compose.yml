@@ -1,0 +1,28 @@
+services:
+  rackwatch:
+    image: ghcr.io/nutrinoff/rackwatch:latest
+    build: .
+    container_name: rackwatch
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+      EDGEROUTER_URL: "https://192.168.5.1"
+      EDGEROUTER_USER: "${EDGEROUTER_USER:-}"
+      EDGEROUTER_PASS: "${EDGEROUTER_PASS:-}"
+      EDGEROUTER_WAN_IF: "eth0"
+      PROCURVE_HOST: "192.168.5.2"
+      PROCURVE_COMMUNITY: "${PROCURVE_COMMUNITY:-public}"
+      PROCURVE_PORT: 161
+      PROCURVE_CACHE_TTL_MS: 5000
+      UNIFI_URL: "https://192.168.5.98:8443"
+      UNIFI_USER: "${UNIFI_USER:-}"
+      UNIFI_PASS: "${UNIFI_PASS:-}"
+      UNIFI_SITE: "default"
+      UNIFI_ALLOW_INSECURE_TLS: "true"
+      UNIFI_CONTAINER: "unifi-network-application"
+      UNIFI_DOCKER_HOST: "root@192.168.5.10"
+      PIHOLE_API_URL: "http://192.168.5.21/api"
+      PIHOLE_PASSWORD: "${PIHOLE_PASSWORD:-}"
+      PIHOLE_SID: "${PIHOLE_SID:-}"

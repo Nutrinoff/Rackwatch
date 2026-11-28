@@ -1,3 +1,5 @@
+import { fetchJsonAdapter } from './base.js';
+
 function toNumberOrUndefined(value) {
   if (typeof value === 'number' && Number.isFinite(value)) {
     return value;
@@ -72,16 +74,7 @@ function normalizeEdgeRouterPayload(payload) {
       ? src.uptime
       : undefined;
 
-  const hostname = toStringOrUndefined(src.hostname);
-  const lanGateway = toStringOrUndefined(src.lanGateway) ?? '192.168.5.1';
-  const wanIpv4 = toStringOrUndefined(src.wanIpv4);
-  const wanIf = toStringOrUndefined(src.wanIf);
-  const swVer = toStringOrUndefined(src.swVer);
   const activeLeases = normalizeActiveLeases(src.activeLeases);
-  const staticLeases = normalizeStaticLeases(src.staticLeases);
-  const dhcpLeaseCount =
-    toNumberOrUndefined(src.dhcpLeaseCount) ?? activeLeases.length;
-  const routes = Array.isArray(src.routes) ? src.routes : [];
 
   return {
     rxMbps,
@@ -89,89 +82,32 @@ function normalizeEdgeRouterPayload(payload) {
     cpuPct,
     memPct,
     uptime,
-    hostname,
-    lanGateway,
-    wanIpv4,
-    wanIf,
-    swVer,
-    dhcpLeaseCount,
+    hostname: toStringOrUndefined(src.hostname),
+    lanGateway: toStringOrUndefined(src.lanGateway) ?? '192.168.5.1',
+    wanIpv4: toStringOrUndefined(src.wanIpv4),
+    wanIf: toStringOrUndefined(src.wanIf),
+    swVer: toStringOrUndefined(src.swVer),
+    dhcpLeaseCount: toNumberOrUndefined(src.dhcpLeaseCount) ?? activeLeases.length,
     activeLeases,
-    staticLeases,
-    routes,
+    staticLeases: normalizeStaticLeases(src.staticLeases),
+    routes: Array.isArray(src.routes) ? src.routes : [],
+    deviceAlerts: Array.isArray(src.deviceAlerts) ? src.deviceAlerts : [],
     raw: payload,
   };
 }
 
-export async function fetchAdapterState(targetConfig, fetcher = globalThis.fetch) {
-  const id = targetConfig?.id ?? 'N-GW-01';
-  const name = targetConfig?.name ?? 'EdgeRouter X';
-  const endpoint = targetConfig?.endpoint ?? '/api/edgerouter';
-
-  if (!endpoint) {
-    return {
-      id,
-      name,
-      ok: false,
-      status: 'unconfigured',
-      error: 'Missing EdgeRouter endpoint in config.js',
-      data: null,
-    };
-  }
-
-  try {
-    const res = await fetcher(endpoint, {
-      cache: 'no-store',
-      headers: { Accept: 'application/json' },
-    });
-
-    if (!res.ok) {
-      let detail = `HTTP ${res.status}`;
-      try {
-        const errBody = await res.json();
-        if (errBody?.error) detail = `${detail} (${errBody.error})`;
-      } catch {
-        // Ignore non-JSON error body
-      }
-
-      return {
-        id,
-        name,
-        ok: false,
-        status: 'degraded',
-        error: detail,
-        data: null,
-      };
+export function fetchAdapterState(targetConfig, fetcher = globalThis.fetch) {
+  return fetchJsonAdapter(
+    {
+      id: targetConfig?.id ?? 'N-GW-01',
+      name: targetConfig?.name ?? 'EdgeRouter X',
+      endpoint: targetConfig?.endpoint ?? '/api/edgerouter',
+    },
+    {
+      fetcher,
+      missingEndpointError: 'Missing EdgeRouter endpoint in config.js',
+      proxyErrorFallback: 'EdgeRouter proxy reported an error',
+      normalize: normalizeEdgeRouterPayload,
     }
-
-    const raw = await res.json();
-
-    if (raw && raw.ok === false) {
-      return {
-        id,
-        name,
-        ok: false,
-        status: 'degraded',
-        error: raw.error || 'EdgeRouter proxy reported an error',
-        data: normalizeEdgeRouterPayload(raw),
-      };
-    }
-
-    return {
-      id,
-      name,
-      ok: true,
-      status: 'online',
-      error: null,
-      data: normalizeEdgeRouterPayload(raw),
-    };
-  } catch (err) {
-    return {
-      id,
-      name,
-      ok: false,
-      status: 'offline',
-      error: err instanceof Error ? err.message : 'Network error',
-      data: null,
-    };
-  }
+  );
 }
