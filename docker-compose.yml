@@ -6,6 +6,8 @@ services:
     restart: unless-stopped
     ports:
       - "3000:3000"
+    volumes:
+      - /mnt/user/appdata/rackwatch/ssh:/root/.ssh:ro
     environment:
       PORT: 3000
       EDGEROUTER_URL: "https://192.168.5.1"
