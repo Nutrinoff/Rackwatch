@@ -69,30 +69,30 @@
 
             <!-- Status Dots Strip -->
             <div class="hidden lg:flex items-center gap-4 font-mono text-xs">
-                <span id="pill-edgerouter" data-target="edgerouter" class="inline-flex items-center gap-1.5 text-body cursor-default" title="EdgeRouter X (N-GW-01)">
-                    <span data-dot class="status-dot bg-soft"></span>EdgeOS
+                <span id="pill-edgerouter" data-target="edgerouter" class="state-unknown inline-flex items-center gap-1.5 cursor-default" title="EdgeRouter X (N-GW-01)">
+                    <span data-dot class="status-dot"></span>EdgeOS
                 </span>
-                <span id="pill-procurve" data-target="procurve" class="inline-flex items-center gap-1.5 text-body cursor-default" title="HP ProCurve 1810G-24 (N-SW-01)">
-                    <span data-dot class="status-dot bg-soft"></span>ProCurve
+                <span id="pill-procurve" data-target="procurve" class="state-unknown inline-flex items-center gap-1.5 cursor-default" title="HP ProCurve 1810G-24 (N-SW-01)">
+                    <span data-dot class="status-dot"></span>ProCurve
                 </span>
-                <span id="pill-unifi" data-target="unifi" class="inline-flex items-center gap-1.5 text-body cursor-default" title="UniFi Controller (N-WLC-01)">
-                    <span data-dot class="status-dot bg-soft"></span>UniFi
+                <span id="pill-unifi" data-target="unifi" class="state-unknown inline-flex items-center gap-1.5 cursor-default" title="UniFi Controller (N-WLC-01)">
+                    <span data-dot class="status-dot"></span>UniFi
                 </span>
-                <span id="pill-unraid" data-target="unraid" class="inline-flex items-center gap-1.5 text-body cursor-default" title="Unraid Server (S-ST-01)">
-                    <span data-dot class="status-dot bg-soft"></span>Unraid
+                <span id="pill-unraid" data-target="unraid" class="state-unknown inline-flex items-center gap-1.5 cursor-default" title="Unraid Server (S-ST-01)">
+                    <span data-dot class="status-dot"></span>Unraid
                 </span>
-                <span id="pill-pihole" data-target="pihole" class="inline-flex items-center gap-1.5 text-body cursor-default" title="Pi-hole (N-DNS-01)">
-                    <span data-dot class="status-dot bg-soft"></span>Pi-hole
+                <span id="pill-pihole" data-target="pihole" class="state-unknown inline-flex items-center gap-1.5 cursor-default" title="Pi-hole (N-DNS-01)">
+                    <span data-dot class="status-dot"></span>Pi-hole
                 </span>
                 <span class="text-line">|</span>
-                <span id="pill-heroesvaultBackend" data-target="heroesvaultBackend" class="inline-flex items-center gap-1.5 text-soft cursor-default" title="HeroesVault Backend (A-BE-01)">
-                    <span data-dot class="status-dot bg-dim"></span>Backend
+                <span id="pill-heroesvaultBackend" data-target="heroesvaultBackend" class="state-unknown inline-flex items-center gap-1.5 cursor-default" title="HeroesVault Backend (A-BE-01)">
+                    <span data-dot class="status-dot"></span>Backend
                 </span>
-                <span id="pill-jellyfin" data-target="jellyfin" class="inline-flex items-center gap-1.5 text-soft cursor-default" title="Jellyfin (A-JF-01)">
-                    <span data-dot class="status-dot bg-dim"></span>Jellyfin
+                <span id="pill-jellyfin" data-target="jellyfin" class="state-unknown inline-flex items-center gap-1.5 cursor-default" title="Jellyfin (A-JF-01)">
+                    <span data-dot class="status-dot"></span>Jellyfin
                 </span>
-                <span id="pill-watchtower" data-target="watchtower" class="inline-flex items-center gap-1.5 text-soft cursor-default" title="Watchtower (S-WT-01)">
-                    <span data-dot class="status-dot bg-dim"></span>Watchtower
+                <span id="pill-watchtower" data-target="watchtower" class="state-unknown inline-flex items-center gap-1.5 cursor-default" title="Watchtower (S-WT-01)">
+                    <span data-dot class="status-dot"></span>Watchtower
                 </span>
             </div>
 
@@ -121,22 +121,22 @@
                         </div>
                         <button type="button" role="menuitem" data-quick-action="pihole-toggle"
                             class="qa-item">
-                            <i data-lucide="shield-ban" class="w-3.5 h-3.5 text-rose-400"></i>
+                            <i data-lucide="shield-ban" class="w-3.5 h-3.5 sev-error"></i>
                             <span id="menu-pihole-label">Pause Pi-hole (5m)</span>
                         </button>
                         <button type="button" role="menuitem" data-quick-action="flush-cache"
                             class="qa-item">
-                            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-violet-400"></i>
+                            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-accent"></i>
                             <span>Flush Backend Cache</span>
                         </button>
                         <button type="button" role="menuitem" data-quick-action="watchtower-scan"
                             class="qa-item">
-                            <i data-lucide="radar" class="w-3.5 h-3.5 text-cyan-400"></i>
+                            <i data-lucide="radar" class="w-3.5 h-3.5 text-accent"></i>
                             <span>Scan Container Updates</span>
                         </button>
                         <button type="button" role="menuitem" data-quick-action="restart-unifi"
                             class="qa-item">
-                            <i data-lucide="rotate-cw" class="w-3.5 h-3.5 text-sky-400"></i>
+                            <i data-lucide="rotate-cw" class="w-3.5 h-3.5 text-accent"></i>
                             <span>Restart UniFi Controller</span>
                         </button>
                         <div class="border-t border-line"></div>
@@ -150,11 +150,11 @@
                         </button>
                         <button type="button" role="menuitem" data-quick-action="ack-alerts"
                             class="qa-item">
-                            <i data-lucide="check-check" class="w-3.5 h-3.5 text-teal-400"></i>
+                            <i data-lucide="check-check" class="w-3.5 h-3.5 sev-info"></i>
                             <span>Acknowledge All Alerts</span>
                         </button>
                         <button type="button" role="menuitem" data-quick-action="jump-errors"
-                            class="qa-item text-orange-400 hover:text-orange-300">
+                            class="qa-item sev-warning">
                             <i data-lucide="bell-ring" class="w-3.5 h-3.5"></i>
                             <span>Inspect Error Feed</span>
                         </button>
@@ -164,7 +164,7 @@
                 <!-- Live Toggle -->
                 <button type="button" id="live-toggle-btn"
                     class="live-btn rounded-[3px]">
-                    <span id="live-pulse" class="live-pulse bg-teal-400"></span>
+                    <span id="live-pulse" class="live-pulse state-online"></span>
                     <span id="live-toggle-text" class="font-mono text-xs">Live (3s)</span>
                 </button>
             </div>
@@ -206,9 +206,9 @@
                             <div class="flex items-center gap-2 font-mono text-xs">
                                 <span id="alert-count-badge" class="text-bright">0 Active</span>
                                 <span class="text-soft">·</span>
-                                <span id="alert-error-count" class="text-rose-400">0 Error</span>
+                                <span id="alert-error-count" class="sev-error">0 Error</span>
                                 <span class="text-soft">·</span>
-                                <span id="alert-warning-count" class="text-orange-400">0 Warn</span>
+                                <span id="alert-warning-count" class="sev-warning">0 Warn</span>
                             </div>
                         </div>
 
@@ -225,7 +225,7 @@
                             </div>
                             <button type="button" id="ack-all-btn"
                                 class="hdr-btn rounded-[3px] text-body">
-                                <i data-lucide="check-check" class="w-3.5 h-3.5 text-teal-400"></i>
+                                <i data-lucide="check-check" class="w-3.5 h-3.5 sev-info"></i>
                                 <span>Acknowledge</span>
                             </button>
                         </div>
@@ -263,7 +263,7 @@
     <footer class="border-t border-line bg-surface py-2.5 px-4 sm:px-6">
         <div class="max-w-[1920px] mx-auto flex items-center justify-between gap-2 font-mono text-xs text-soft">
             <div>RACKWATCH (A-DB-01)</div>
-            <div>Poll: <span id="footer-poll-interval" class="text-body">3000ms</span> &nbsp;·&nbsp; <span id="footer-runtime-state" class="text-teal-400">Connected</span></div>
+            <div>Poll: <span id="footer-poll-interval" class="text-body">3000ms</span> &nbsp;·&nbsp; <span id="footer-runtime-state" class="state-online">Connected</span></div>
         </div>
     </footer>
 

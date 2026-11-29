@@ -37,7 +37,7 @@ function renderEdgeRouterLeases(data) {
 
   if (erxLeaseTab === 'static') {
     if (legendEl) {
-      legendEl.innerHTML = '<span class="text-teal-400">■ active</span> <span class="text-soft ml-1.5">■ sleepy</span>';
+      legendEl.innerHTML = '<span class="state-online">■ active</span> <span class="state-unknown ml-1.5">■ sleepy</span>';
     }
 
     if (staticLeases.length === 0) {
@@ -47,18 +47,17 @@ function renderEdgeRouterLeases(data) {
 
     listEl.innerHTML = staticLeases.map((lease) => {
       const inUse = Boolean(lease.inUse);
+      const stateClass = inUse ? 'state-online' : 'state-unknown';
       const rowClass = inUse
-        ? 'bg-teal-950/20 border-teal-500/30 text-bright'
-        : 'bg-raised/60 border-line text-soft';
-      const dotClass = inUse ? 'bg-teal-400 glow-green' : 'bg-muted';
-      const ipClass = inUse ? 'text-teal-300 font-semibold' : 'text-soft';
+        ? 'bg-raised/80 border-line text-bright'
+        : 'bg-raised/50 border-line text-soft';
+      const ipClass = inUse ? `${stateClass} font-semibold` : 'text-soft';
       const stateLabel = inUse ? 'active' : 'sleepy';
-      const stateClass = inUse ? 'text-teal-400' : 'text-soft';
 
       return `
         <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-[2px] border ${rowClass}">
           <div class="flex items-center gap-2 min-w-0">
-            <span class="status-dot ${dotClass}"></span>
+            <span class="${stateClass} inline-flex items-center shrink-0"><span class="status-dot"></span></span>
             <span class="truncate">${escapeHtml(lease.name || lease.mac || 'static-host')}</span>
           </div>
           <div class="flex items-center gap-2.5 shrink-0 text-[11px]">

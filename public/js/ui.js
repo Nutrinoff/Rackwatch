@@ -3,6 +3,7 @@ import { applyEdgeRouterCard } from './ui/cards/edgerouter.js';
 import { applyProCurveCard } from './ui/cards/procurve.js';
 import { applyUniFiCard } from './ui/cards/unifi.js';
 import { applyPiholeCard } from './ui/cards/pihole.js';
+import { applyUnraidCard } from './ui/cards/unraid.js';
 
 export {
   refreshIcons,
@@ -26,20 +27,29 @@ const HEADER_PILL_KEYS = [
   'watchtower',
 ];
 
+function formatSyncTime(syncedAt) {
+  if (!syncedAt) return null;
+  const date = syncedAt instanceof Date ? syncedAt : new Date(syncedAt);
+  if (Number.isNaN(date.getTime())) return null;
+  return date.toTimeString().slice(0, 8);
+}
+
 export function applyTelemetryToDom(snapshot) {
-  const targets = snapshot?.targets ?? {};
+  const targets = snapshot?.targets && typeof snapshot.targets === 'object' ? snapshot.targets : {};
+
   const syncLabel = document.getElementById('last-sync-label');
-  if (syncLabel && snapshot?.syncedAt) {
-    const timeStr = new Date(snapshot.syncedAt).toTimeString().slice(0, 8);
+  const timeStr = formatSyncTime(snapshot?.syncedAt);
+  if (syncLabel && timeStr) {
     syncLabel.textContent = `Last synced: ${timeStr}`;
   }
 
-  HEADER_PILL_KEYS.forEach((pillKey) => {
+  for (const pillKey of HEADER_PILL_KEYS) {
     setHeaderPill(pillKey, targets[pillKey]);
-  });
+  }
 
   applyEdgeRouterCard(targets.edgerouter);
   applyProCurveCard(targets.procurve);
   applyUniFiCard(targets.unifi);
   applyPiholeCard(targets.pihole);
+  applyUnraidCard(targets.unraid);
 }

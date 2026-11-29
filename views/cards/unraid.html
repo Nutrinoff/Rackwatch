@@ -2,7 +2,7 @@
     <!-- Header -->
     <div class="card-header">
         <div class="flex items-center gap-2.5 min-w-0">
-            <div class="svc-icon bg-orange-500/10 text-orange-400">
+            <div class="svc-icon svc-orange">
                 <i data-lucide="hard-drive" class="w-4 h-4"></i>
             </div>
             <div class="min-w-0">
@@ -10,8 +10,8 @@
                 <div id="unraid-subtitle" class="card-sub truncate">Unraid OS · Awaiting telemetry</div>
             </div>
         </div>
-        <span id="unraid-status-badge" class="status-badge">
-            <span id="unraid-status-dot" class="status-dot bg-muted"></span>
+        <span id="unraid-status-badge" class="status-badge state-unknown">
+            <span id="unraid-status-dot" class="status-dot"></span>
             <span id="unraid-status-text">Unknown</span>
         </span>
     </div>
@@ -36,7 +36,7 @@
         <div class="py-2 sm:py-0 sm:pr-2.5">
             <div class="data-label">CPU Load</div>
             <div id="unraid-cpu" class="data-value">—</div>
-            <div id="unraid-cpu-temp" class="data-meta">—</div>
+            <div id="unraid-cpu-meta" class="data-meta">—</div>
         </div>
         <div class="py-2 sm:py-0 sm:px-2.5">
             <div class="data-label">RAM Used</div>
@@ -44,24 +44,24 @@
             <div id="unraid-ram-pct" class="data-meta">—</div>
         </div>
         <div class="py-2 sm:py-0 sm:px-2.5">
-            <div class="data-label">Parity</div>
-            <div id="unraid-parity-temp" class="data-value">—</div>
-            <div id="unraid-parity-state" class="data-meta">—</div>
+            <div class="data-label">Containers</div>
+            <div id="unraid-containers-val" class="data-value">—</div>
+            <div id="unraid-containers-meta" class="data-meta">—</div>
         </div>
         <div class="py-2 sm:py-0 sm:px-2.5">
-            <div class="data-label">Disk 1</div>
-            <div id="unraid-disk1-temp" class="data-value">—</div>
-            <div id="unraid-disk1-state" class="data-meta">—</div>
+            <div class="data-label">Load Avg</div>
+            <div id="unraid-loadavg-val" class="data-value">—</div>
+            <div id="unraid-loadavg-meta" class="data-meta">—</div>
         </div>
         <div class="py-2 sm:py-0 sm:px-2.5">
-            <div class="data-label">Disk 2</div>
-            <div id="unraid-disk2-temp" class="data-value">—</div>
-            <div id="unraid-disk2-state" class="data-meta">—</div>
+            <div class="data-label">Root FS</div>
+            <div id="unraid-rootfs-pct" class="data-value">—</div>
+            <div id="unraid-rootfs-meta" class="data-meta">—</div>
         </div>
         <div class="py-2 sm:py-0 sm:pl-2.5">
-            <div class="data-label">NVMe Cache</div>
-            <div id="unraid-cache-temp" class="data-value">—</div>
-            <div id="unraid-cache-state" class="data-meta">—</div>
+            <div class="data-label">Uptime</div>
+            <div id="unraid-uptime-val" class="data-value">—</div>
+            <div id="unraid-uptime-meta" class="data-meta">—</div>
         </div>
     </div>
 </div>

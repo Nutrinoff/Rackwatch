@@ -1,7 +1,6 @@
 import { DASHBOARD_CONFIG } from './js/config.js';
 import { collectTelemetry } from './js/telemetry.js';
 import {
-  renderSwitchPorts,
   renderAlerts,
   drawSparkline,
   applyTelemetryToDom,
@@ -154,10 +153,6 @@ async function pollOnce({ notify = false } = {}) {
       state.rxHistory = [...state.rxHistory.slice(-11), rxVal];
       state.txHistory = [...state.txHistory.slice(-11), txVal];
       drawSparkline(state.rxHistory, state.txHistory);
-    }
-
-    if (Array.isArray(targets.procurve?.data?.ports)) {
-      renderSwitchPorts(targets.procurve.data.ports);
     }
 
     applyTelemetryToDom(snapshot, {

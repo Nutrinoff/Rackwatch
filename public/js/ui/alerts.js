@@ -1,5 +1,23 @@
 import { escapeHtml, refreshIcons } from './dom.js';
 
+const SEVERITY_MAP = {
+  error: {
+    rowClass: 'alert-error',
+    labelClass: 'sev-error',
+    icon: 'alert-octagon',
+  },
+  warning: {
+    rowClass: 'alert-warning',
+    labelClass: 'sev-warning',
+    icon: 'alert-triangle',
+  },
+  info: {
+    rowClass: 'alert-info',
+    labelClass: 'sev-info',
+    icon: 'info',
+  },
+};
+
 export function renderAlerts(alerts, filter, onDismiss) {
   const container = document.getElementById('alerts-feed');
   const countBadge = document.getElementById('alert-count-badge');
@@ -18,7 +36,7 @@ export function renderAlerts(alerts, filter, onDismiss) {
 
   countBadge.textContent = `${alerts.length} Active`;
   countBadge.className = alerts.length > 0
-    ? 'text-orange-400 font-semibold'
+    ? 'sev-warning font-semibold'
     : 'text-body';
 
   if (filtered.length === 0) {
@@ -31,25 +49,13 @@ export function renderAlerts(alerts, filter, onDismiss) {
   }
 
   container.innerHTML = filtered.map((alert) => {
-    let severityClass = 'alert-info';
-    let labelStyle = 'text-sky-400';
-    let icon = 'info';
-
-    if (alert.severity === 'error') {
-      severityClass = 'alert-error';
-      labelStyle = 'text-rose-400';
-      icon = 'alert-octagon';
-    } else if (alert.severity === 'warning') {
-      severityClass = 'alert-warning';
-      labelStyle = 'text-orange-400';
-      icon = 'alert-triangle';
-    }
+    const sev = SEVERITY_MAP[alert.severity] ?? SEVERITY_MAP.info;
 
     return `
-      <div class="alert-item ${severityClass} flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+      <div class="alert-item ${sev.rowClass} flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
         <div class="flex items-start sm:items-center gap-2.5 min-w-0">
-          <span class="inline-flex items-center gap-1 font-mono uppercase text-[10px] font-semibold ${labelStyle} shrink-0">
-            <i data-lucide="${icon}" class="w-3 h-3"></i>
+          <span class="inline-flex items-center gap-1 font-mono uppercase text-[10px] font-semibold ${sev.labelClass} shrink-0">
+            <i data-lucide="${sev.icon}" class="w-3 h-3"></i>
             ${escapeHtml(alert.severity)}
           </span>
           <span class="font-mono font-semibold text-bright shrink-0">[${escapeHtml(alert.source)}]</span>

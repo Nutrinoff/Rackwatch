@@ -2,12 +2,15 @@ import { setStatusBadge } from '../dom.js';
 
 export function applyPiholeCard(pihole) {
   const isPaused = Boolean(pihole?.ok && pihole.data?.blocking === false);
+  const badgeState = pihole?.ok
+    ? (isPaused ? 'degraded' : 'online')
+    : (pihole?.status === 'degraded' ? 'degraded' : 'offline');
 
   setStatusBadge(
     document.getElementById('pihole-status-badge'),
     document.getElementById('pihole-dot'),
     document.getElementById('pihole-status-text'),
-    pihole?.ok ? 'online' : (pihole?.status === 'degraded' ? 'degraded' : 'offline'),
+    badgeState,
     pihole?.ok ? (isPaused ? 'Paused' : 'Online') : (pihole?.error || 'Offline')
   );
 

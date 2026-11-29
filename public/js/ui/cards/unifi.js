@@ -72,13 +72,15 @@ function renderUniFiCardDetails() {
   }
 
   const ap = aps[unifiSelectedApIdx];
-  const stateLabel = ap.state === 'online' ? 'Online' : 'Offline';
+  const isApOnline = ap.state === 'online';
+  const stateLabel = isApOnline ? 'Online' : 'Offline';
+  const stateClass = isApOnline ? 'state-online' : 'state-offline';
   const apClientsCount = ap.clients ?? 0;
   const apUp = ap.uptime ? ` · Up ${ap.uptime}` : '';
   const apSat = typeof ap.satisfaction === 'number' ? ` · Exp ${ap.satisfaction}%` : '';
 
   if (labelEl) {
-    labelEl.innerHTML = `${escapeHtml(ap.name || ap.mac || 'AP')} · <span id="unifi-ap-selector-meta" class="text-soft font-normal">${escapeHtml(ap.model || 'UAP')} · ${escapeHtml(ap.ip || '—')} · ${stateLabel} · ${apClientsCount} sta${escapeHtml(apUp)}${escapeHtml(apSat)}</span>`;
+    labelEl.innerHTML = `${escapeHtml(ap.name || ap.mac || 'AP')} · <span id="unifi-ap-selector-meta" class="text-soft font-normal">${escapeHtml(ap.model || 'UAP')} · ${escapeHtml(ap.ip || '—')} · <span class="${stateClass}">${stateLabel}</span> · ${apClientsCount} sta${escapeHtml(apUp)}${escapeHtml(apSat)}</span>`;
   }
   if (indexEl) {
     indexEl.textContent = `${unifiSelectedApIdx + 1}/${aps.length}`;

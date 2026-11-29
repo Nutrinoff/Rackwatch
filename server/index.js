@@ -6,6 +6,7 @@ const { handleEdgeRouterRequest } = require('./providers/edgerouter');
 const { handleProCurveRequest } = require('./providers/procurve');
 const { handleUniFiRequest, handleUniFiRestartRequest } = require('./providers/unifi');
 const { handlePiholeRequest, handlePiholeBlockingRequest } = require('./providers/pihole');
+const { handleUnraidRequest } = require('./providers/unraid');
 
 function createServer(runtimeConfig = config) {
   return http.createServer(async (req, res) => {
@@ -49,6 +50,11 @@ function createServer(runtimeConfig = config) {
 
       if (urlPath === '/api/pihole/blocking' && req.method === 'POST') {
         await handlePiholeBlockingRequest(req, res, sendJson);
+        return;
+      }
+
+      if (urlPath === '/api/unraid') {
+        await handleUnraidRequest(req, res, sendJson);
         return;
       }
 

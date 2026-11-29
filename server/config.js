@@ -71,6 +71,12 @@ const config = {
     password: process.env.PIHOLE_PASSWORD || '',
     sid: process.env.PIHOLE_SID || '',
   },
+  unraid: {
+    sshHost: process.env.UNRAID_SSH_HOST || process.env.UNIFI_DOCKER_HOST || 'root@192.168.5.10',
+    graphqlUrl: process.env.UNRAID_GRAPHQL_URL || '',
+    apiKey: process.env.UNRAID_API_KEY || '',
+    cacheTtlMs: Number(process.env.UNRAID_CACHE_TTL_MS || 5000),
+  },
 };
 
 module.exports = { config, loadDotEnv };

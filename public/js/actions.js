@@ -29,17 +29,17 @@ function applyPiholeButtonUi(disabled, secondsLeft = 300) {
 
   if (!badge || !dot || !statusText || !btn || !btnLabel) return;
 
+  if (dot) dot.className = 'status-dot';
+
   if (disabled) {
-    badge.className = 'status-badge text-orange-400';
-    dot.className = 'status-dot bg-orange-400 glow-amber';
+    badge.className = 'status-badge state-degraded';
     statusText.textContent = 'Paused';
-    btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[3px] font-mono text-[11px] border border-teal-500/30 bg-teal-500/10 text-teal-300 hover:bg-teal-500/20 transition';
+    btn.className = 'action-btn action-btn-resume';
     btnLabel.textContent = `Resume (${mins}:${secs})`;
   } else {
-    badge.className = 'status-badge text-teal-400';
-    dot.className = 'status-dot bg-teal-400 glow-green';
+    badge.className = 'status-badge state-online';
     statusText.textContent = 'Blocking';
-    btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[3px] font-mono text-[11px] border border-line bg-raised text-body hover:text-bright hover:border-muted transition';
+    btn.className = 'action-btn';
     btnLabel.textContent = 'Pause 5m';
   }
 }

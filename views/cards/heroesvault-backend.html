@@ -2,7 +2,7 @@
     <!-- Header -->
     <div class="flex items-start justify-between gap-2">
         <div class="flex items-center gap-2 min-w-0">
-            <div class="svc-icon bg-violet-500/10 text-violet-400">
+            <div class="svc-icon svc-violet">
                 <i data-lucide="terminal" class="w-3.5 h-3.5"></i>
             </div>
             <div class="min-w-0">
@@ -10,8 +10,8 @@
                 <div id="backend-meta" class="font-mono text-[11px] text-soft truncate mt-0.5">A-BE-01 · Custom API</div>
             </div>
         </div>
-        <span id="backend-status-badge" class="status-badge">
-            <span id="backend-status-dot" class="status-dot bg-muted"></span>
+        <span id="backend-status-badge" class="status-badge state-unknown">
+            <span id="backend-status-dot" class="status-dot"></span>
             <span id="backend-status-text">Unknown</span>
         </span>
     </div>
@@ -34,13 +34,11 @@
             Latency: <span id="backend-latency" class="text-body">—</span>
         </div>
         <div class="flex items-center gap-1.5">
-            <button type="button" id="flush-cache-btn"
-                class="inline-flex items-center gap-1 px-2 py-1 rounded-[3px] font-mono text-[11px] border border-violet-500/30 bg-violet-500/10 text-violet-300 hover:bg-violet-500/20 transition">
+            <button type="button" id="flush-cache-btn" class="action-btn action-btn-sm action-btn-violet">
                 <i data-lucide="sparkles" class="w-3 h-3"></i>
                 <span>Flush</span>
             </button>
-            <button type="button" id="backend-restart-btn" data-container="HeroesVault Backend"
-                class="inline-flex items-center gap-1 px-2 py-1 rounded-[3px] font-mono text-[11px] border border-line bg-raised text-body hover:text-bright hover:border-muted transition">
+            <button type="button" id="backend-restart-btn" data-container="HeroesVault Backend" class="action-btn action-btn-sm">
                 <i data-lucide="rotate-cw" class="w-3 h-3"></i>
                 <span>Restart</span>
             </button>

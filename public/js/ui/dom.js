@@ -47,34 +47,38 @@ export function showToast(message, type = 'info') {
   }, 3200);
 }
 
-const BADGE_STYLES = {
+const STATE_CONFIG = {
   unknown: {
-    badge: 'status-badge text-soft',
-    dot: 'status-dot bg-muted',
+    stateClass: 'state-unknown',
     defaultText: 'Unknown',
   },
   online: {
-    badge: 'status-badge text-teal-400',
-    dot: 'status-dot bg-teal-400 glow-green',
+    stateClass: 'state-online',
     defaultText: 'Online',
   },
   degraded: {
-    badge: 'status-badge text-orange-400',
-    dot: 'status-dot bg-orange-400 glow-amber',
+    stateClass: 'state-degraded',
     defaultText: 'Degraded',
   },
   offline: {
-    badge: 'status-badge text-rose-400',
-    dot: 'status-dot bg-rose-400 glow-red',
+    stateClass: 'state-offline',
     defaultText: 'Offline',
   },
 };
 
+function resolveStateKey(targetResult) {
+  if (targetResult?.ok) return 'online';
+  const status = targetResult?.status ?? 'unknown';
+  if (status === 'degraded') return 'degraded';
+  if (status === 'offline' || status === 'error') return 'offline';
+  return 'unknown';
+}
+
 export function setStatusBadge(badgeEl, dotEl, textEl, state, label) {
   if (!badgeEl || !textEl) return;
-  const cfg = BADGE_STYLES[state] ?? BADGE_STYLES.unknown;
-  badgeEl.className = cfg.badge;
-  if (dotEl) dotEl.className = cfg.dot;
+  const cfg = STATE_CONFIG[state] ?? STATE_CONFIG.unknown;
+  badgeEl.className = `status-badge ${cfg.stateClass}`;
+  if (dotEl) dotEl.className = 'status-dot';
   textEl.textContent = label ?? cfg.defaultText;
 }
 
@@ -83,22 +87,9 @@ export function setHeaderPill(pillKey, targetResult) {
   if (!pill) return;
 
   const dot = pill.querySelector('[data-dot]');
-  const ok = Boolean(targetResult?.ok);
-  const status = targetResult?.status ?? 'unknown';
-
-  if (ok) {
-    pill.className = 'inline-flex items-center gap-1.5 text-teal-400 cursor-default';
-    if (dot) dot.className = 'status-dot bg-teal-400 glow-green';
-  } else if (status === 'degraded') {
-    pill.className = 'inline-flex items-center gap-1.5 text-orange-400 cursor-default';
-    if (dot) dot.className = 'status-dot bg-orange-400 glow-amber';
-  } else if (status === 'offline' || status === 'error') {
-    pill.className = 'inline-flex items-center gap-1.5 text-rose-400 cursor-default';
-    if (dot) dot.className = 'status-dot bg-rose-400 glow-red';
-  } else {
-    pill.className = 'inline-flex items-center gap-1.5 text-soft cursor-default';
-    if (dot) dot.className = 'status-dot bg-muted';
-  }
+  const cfg = STATE_CONFIG[resolveStateKey(targetResult)] ?? STATE_CONFIG.unknown;
+  pill.className = `inline-flex items-center gap-1.5 cursor-default ${cfg.stateClass}`;
+  if (dot) dot.className = 'status-dot';
 }
 
 export function setPollingIndicator(enabled, intervalMs = 3000) {
@@ -112,19 +103,19 @@ export function setPollingIndicator(enabled, intervalMs = 3000) {
 
   if (enabled) {
     if (btn) btn.className = 'live-btn rounded-[3px]';
-    if (pulse) pulse.className = 'live-pulse bg-teal-400 animate-ping';
+    if (pulse) pulse.className = 'live-pulse state-online animate-ping';
     if (text) text.textContent = `Live (${Math.max(1, Math.round(intervalMs / 1000))}s)`;
     if (runtimeEl) {
       runtimeEl.textContent = 'Polling';
-      runtimeEl.className = 'text-teal-400';
+      runtimeEl.className = 'state-online';
     }
   } else {
     if (btn) btn.className = 'live-btn paused rounded-[3px]';
-    if (pulse) pulse.className = 'live-pulse bg-muted';
+    if (pulse) pulse.className = 'live-pulse state-unknown';
     if (text) text.textContent = 'Paused';
     if (runtimeEl) {
       runtimeEl.textContent = 'Paused';
-      runtimeEl.className = 'text-soft';
+      runtimeEl.className = 'state-unknown';
     }
   }
 }

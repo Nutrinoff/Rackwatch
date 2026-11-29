@@ -2,7 +2,7 @@
     <!-- Header -->
     <div class="card-header">
         <div class="flex items-center gap-2.5 min-w-0">
-            <div class="svc-icon bg-teal-500/10 text-teal-400">
+            <div class="svc-icon svc-teal">
                 <i data-lucide="git-commit-horizontal" class="w-4 h-4"></i>
             </div>
             <div class="min-w-0">
@@ -12,14 +12,14 @@
         </div>
         <!-- Legend -->
         <div class="flex items-center gap-3 font-mono text-[11px] shrink-0">
-            <span class="flex items-center gap-1.5 text-teal-400">
-                <span class="w-2 h-2 bg-teal-500" style="border-radius:1px"></span>1 Gbps
+            <span class="port-1g flex items-center gap-1.5">
+                <span class="status-dot"></span>1 Gbps
             </span>
-            <span class="flex items-center gap-1.5 text-orange-400">
-                <span class="w-2 h-2 bg-orange-500" style="border-radius:1px"></span>100 Mbps
+            <span class="port-100m flex items-center gap-1.5">
+                <span class="status-dot"></span>100 Mbps
             </span>
-            <span class="flex items-center gap-1.5 text-soft">
-                <span class="w-2 h-2 bg-raised border border-muted" style="border-radius:1px"></span>Down
+            <span class="port-down flex items-center gap-1.5">
+                <span class="status-dot"></span>Down
             </span>
         </div>
     </div>
@@ -43,7 +43,7 @@
             <span id="insp-badge" class="font-mono text-[11px] font-semibold text-soft shrink-0">PORT —</span>
             <div class="min-w-0">
                 <div id="insp-device" class="card-title truncate text-xs">No port selected</div>
-                <div id="insp-meta" class="data-meta truncate">Hover a port once switch telemetry loads</div>
+                <div id="insp-meta" class="data-meta truncate">Click a port to inspect · Click again to clear</div>
             </div>
         </div>
         <div class="flex sm:flex-col items-center sm:items-end gap-3 sm:gap-0.5 font-mono text-xs text-soft shrink-0">
